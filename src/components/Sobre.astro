@@ -30,11 +30,14 @@ const tx = {
 
 <style>
   .sobre {
-    display: grid; grid-template-columns: 1fr 1.75fr; gap: 24px 40px;
+    display: grid; grid-template-columns: 1.75fr 1fr; row-gap: 32px;
     padding-block: 72px; border-top: 1px solid var(--linha);
   }
   .titulo-secao { font-size: 28px; font-weight: 400; letter-spacing: -0.02em; }
   .texto p { margin: 0 0 16px; font-size: 18px; color: var(--cinza-2); }
   .texto p:first-child { color: var(--tinta); }
   @media (max-width: 760px) { .sobre { grid-template-columns: 1fr; padding-block: 48px; } }
+  /* mesma grade do hero: o conteúdo para na linha vertical */
+  section > * { grid-column: 1; padding-right: 40px; }
+  @media (max-width: 760px) { section > * { padding-right: 0; } }
 </style>
