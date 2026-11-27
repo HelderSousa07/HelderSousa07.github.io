@@ -3,10 +3,16 @@ import Base from '../../layouts/Base.astro';
 import Hero from '../../components/Hero.astro';
 import ProjetosSecao from '../../components/ProjetosSecao.astro';
 import ConteudoSecao from '../../components/ConteudoSecao.astro';
+import Sobre from '../../components/Sobre.astro';
+import Experiencia from '../../components/Experiencia.astro';
+import Contato from '../../components/Contato.astro';
 import { t } from '../../i18n/ui';
 ---
 <Base lang="en" titulo="Helder Sousa" descricao={t('en', 'site.descricao')} alternativa="/">
   <Hero lang="en" />
   <ProjetosSecao lang="en" />
   <ConteudoSecao lang="en" />
+  <Sobre lang="en" />
+  <Experiencia lang="en" />
+  <Contato lang="en" />
 </Base>

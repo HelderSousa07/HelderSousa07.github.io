@@ -1,0 +1,49 @@
+---
+import { getCollection } from 'astro:content';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const itens = (await getCollection('experiencia')).sort((a, b) => a.data.ordem - b.data.ordem);
+const tx = {
+  pt: { id: 'experiencia', titulo: 'Experiência', atual: 'atual' },
+  en: { id: 'experience', titulo: 'Experience', atual: 'present' },
+}[lang];
+---
+<section class="container experiencia" id={tx.id}>
+  <h2 class="titulo-secao">{tx.titulo}</h2>
+  <ol>
+    {itens.map(({ data }) => (
+      <li>
+        <p class="periodo mono">{data.inicio} — {data.fim ?? tx.atual}</p>
+        <div>
+          <h3>{data.cargo[lang]} <span class="empresa">· {data.empresa}</span></h3>
+          <ul>{data.bullets[lang].map((b) => <li>{b}</li>)}</ul>
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  .experiencia {
+    display: grid; grid-template-columns: 1fr 1.75fr; gap: 24px 40px;
+    padding-block: 72px; border-top: 1px solid var(--linha);
+  }
+  .titulo-secao { font-size: 28px; font-weight: 400; letter-spacing: -0.02em; }
+  ol { list-style: none; margin: 0; padding: 0; }
+  ol > li {
+    display: grid; grid-template-columns: 16ch 1fr; gap: 4px 24px;
+    padding: 20px 0; border-top: 1px solid var(--linha);
+  }
+  ol > li:first-child { border-top: 0; padding-top: 4px; }
+  .periodo { margin: 0; font-size: 13px; color: var(--floresta); padding-top: 4px; }
+  h3 { font-size: 18px; font-weight: 500; }
+  .empresa { font-weight: 400; color: var(--cinza-2); }
+  ul { margin: 8px 0 0; padding-left: 18px; color: var(--cinza-2); }
+  ul li { margin-top: 4px; max-width: 64ch; }
+  @media (max-width: 760px) {
+    .experiencia { grid-template-columns: 1fr; padding-block: 48px; }
+    ol > li { grid-template-columns: 1fr; }
+  }
+</style>

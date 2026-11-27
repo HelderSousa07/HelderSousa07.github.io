@@ -8,7 +8,7 @@ const href = (l: Lang) => (l === lang ? Astro.url.pathname : (alternativa ?? rot
 <header class="container cabecalho">
   <a class="nome" href={rota(lang, 'home')}>Helder Sousa<span class="ponto" aria-hidden="true">.</span></a>
   <nav aria-label={t(lang, 'nav.principal')}>
-    <a href={`${rota(lang, 'home')}#sobre`}>{t(lang, 'nav.sobre')}</a>
+    <a href={`${rota(lang, 'home')}#${lang === 'pt' ? 'sobre' : 'about'}`}>{t(lang, 'nav.sobre')}</a>
     <a href={rota(lang, 'projetos')}>{t(lang, 'nav.projetos')}</a>
     <a href={rota(lang, 'conteudo')}>{t(lang, 'nav.conteudo')}</a>
     <span class="idioma mono" role="group" aria-label={t(lang, 'nav.idioma')}>

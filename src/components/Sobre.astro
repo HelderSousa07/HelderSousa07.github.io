@@ -1,0 +1,40 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+// PENDENTE: o Helder escreve o texto final do Sobre (PT e EN).
+const tx = {
+  pt: {
+    id: 'sobre', titulo: 'Sobre mim',
+    paragrafos: [
+      'Sou Helder Sousa, QA Lead em Manaus (AM). Lidero um time de QA e estou fazendo, em público, a transição para QA especialista em IA.',
+      'Trabalho nas duas pontas: testo sistemas de IA (LLMs, RAG e agentes) e uso IA para testar software melhor e mais rápido. PENDENTE: um parágrafo seu, na sua voz.',
+    ],
+  },
+  en: {
+    id: 'about', titulo: 'About me',
+    paragrafos: [
+      'I’m Helder Sousa, a QA Lead in Manaus, Brazil. I lead a QA team and I’m making, in public, the move to AI QA specialist.',
+      'I work on both ends: I test AI systems (LLMs, RAG and agents) and I use AI to test software better and faster. PENDING: a paragraph in your own voice.',
+    ],
+  },
+}[lang];
+---
+<section class="container sobre" id={tx.id}>
+  <h2 class="titulo-secao">{tx.titulo}</h2>
+  <div class="texto">
+    {tx.paragrafos.map((p) => <p>{p}</p>)}
+  </div>
+</section>
+
+<style>
+  .sobre {
+    display: grid; grid-template-columns: 1fr 1.75fr; gap: 24px 40px;
+    padding-block: 72px; border-top: 1px solid var(--linha);
+  }
+  .titulo-secao { font-size: 28px; font-weight: 400; letter-spacing: -0.02em; }
+  .texto p { margin: 0 0 16px; font-size: 18px; color: var(--cinza-2); }
+  .texto p:first-child { color: var(--tinta); }
+  @media (max-width: 760px) { .sobre { grid-template-columns: 1fr; padding-block: 48px; } }
+</style>

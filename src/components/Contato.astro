@@ -1,0 +1,66 @@
+---
+import { contato } from '../data/contato';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tx = {
+  pt: { id: 'contato', titulo: 'Contato', intro: 'Vamos conversar sobre QA, IA ou uma vaga.', pendente: 'PENDENTE',
+        cvPt: 'CV em português (PDF)', cvEn: 'CV em inglês (PDF)' },
+  en: { id: 'contact', titulo: 'Contact', intro: 'Let’s talk about QA, AI or a role.', pendente: 'PENDING',
+        cvPt: 'CV in Portuguese (PDF)', cvEn: 'CV in English (PDF)' },
+}[lang];
+const linhas = [
+  { rotulo: 'linkedin', texto: 'LinkedIn', href: contato.linkedin },
+  { rotulo: 'github', texto: 'GitHub · HelderSousa07', href: contato.github },
+  { rotulo: 'instagram', texto: 'Instagram · @heldersousa.ia', href: contato.instagram },
+  ...(contato.email ? [{ rotulo: 'e-mail', texto: contato.email, href: `mailto:${contato.email}` }] : []),
+];
+---
+<section class="container contato" id={tx.id}>
+  <div>
+    <h2 class="titulo-secao">{tx.titulo}</h2>
+    <p class="intro">{tx.intro}</p>
+  </div>
+  <div>
+    <ul>
+      {linhas.map((l) => (
+        <li>
+          <span class="rotulo mono">{l.rotulo}</span>
+          {l.href ? <a href={l.href} rel="me">{l.texto}</a> : <span>{l.texto} <span class="mono pendente">{tx.pendente}</span></span>}
+        </li>
+      ))}
+    </ul>
+    <div class="cvs">
+      <a class="botao cheio" href={contato.cvPt} download hreflang="pt-BR">{tx.cvPt}</a>
+      <a class="botao contorno" href={contato.cvEn} download hreflang="en">{tx.cvEn}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contato {
+    display: grid; grid-template-columns: 1fr 1.75fr; gap: 24px 40px;
+    padding-block: 72px 96px; border-top: 1px solid var(--linha);
+  }
+  .titulo-secao { font-size: 28px; font-weight: 400; letter-spacing: -0.02em; }
+  .intro { color: var(--cinza-2); margin: 12px 0 0; }
+  ul { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--linha); }
+  li { display: grid; grid-template-columns: 11ch 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--linha); align-items: baseline; }
+  .rotulo { font-size: 13px; color: var(--floresta); }
+  li a { text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+  .pendente { font-size: 12px; color: var(--ambar); }
+  .cvs { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .botao {
+    display: inline-block; padding: 11px 22px; border-radius: 999px; border: 1px solid var(--tinta);
+    font-size: 15px; font-weight: 500; text-decoration: none;
+  }
+  .cheio { background: var(--tinta); color: var(--papel); }
+  .cheio:hover { background: var(--floresta); border-color: var(--floresta); }
+  .contorno:hover { background: var(--musgo-2); }
+  @media (max-width: 760px) {
+    .contato { grid-template-columns: 1fr; padding-block: 48px 72px; }
+    li { grid-template-columns: 1fr; gap: 2px; }
+  }
+</style>
