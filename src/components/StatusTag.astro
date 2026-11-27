@@ -1,0 +1,17 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props { status: 'publicado' | 'em-construcao'; lang: Lang }
+const { status, lang } = Astro.props;
+const rotulo = {
+  pt: { publicado: '✓ publicado', 'em-construcao': '◷ em construção' },
+  en: { publicado: '✓ published', 'em-construcao': '◷ in progress' },
+}[lang][status];
+---
+<span class:list={['tag', 'mono', status]}>{rotulo}</span>
+
+<style>
+  .tag { display: inline-block; font-size: 12px; padding: 2px 8px; border-radius: 4px; }
+  .publicado { background: var(--musgo); color: var(--floresta); }
+  .em-construcao { background: var(--ambar-fundo); color: var(--ambar); }
+</style>

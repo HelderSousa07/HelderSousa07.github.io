@@ -1,0 +1,11 @@
+---
+import ProjetoPagina from '../../../components/ProjetoPagina.astro';
+import { projetosPorLang, type Projeto } from '../../../lib/projetos';
+
+export async function getStaticPaths() {
+  const projetos = await projetosPorLang('en');
+  return projetos.map((projeto) => ({ params: { slug: projeto.slug }, props: { projeto } }));
+}
+const { projeto } = Astro.props as { projeto: Projeto };
+---
+<ProjetoPagina projeto={projeto} lang="en" />

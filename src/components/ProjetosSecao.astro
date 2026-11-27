@@ -1,0 +1,84 @@
+---
+import StatusTag from './StatusTag.astro';
+import { projetosPorLang } from '../lib/projetos';
+import { rota, t, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; /** true na página /projetos, onde o título é o h1 */ pagina?: boolean }
+const { lang, pagina = false } = Astro.props;
+
+const projetos = await projetosPorLang(lang);
+const publicados = projetos.filter((p) => p.data.status === 'publicado');
+const construcao = projetos.filter((p) => p.data.status === 'em-construcao');
+const Titulo = pagina ? 'h1' : 'h2';
+const Item = pagina ? 'h2' : 'h3';
+const ler = lang === 'pt' ? 'Ler o caso' : 'Read the case';
+---
+<section class="container projetos" id={lang === 'pt' ? 'projetos' : 'projects'}>
+  <Titulo class="titulo-secao">{t(lang, 'nav.projetos')}</Titulo>
+  <div class="grade">
+    <div class="largo">
+      {publicados.map((p) => (
+        <article class="destaque">
+          <StatusTag status="publicado" lang={lang} />
+          <Item class="nome"><a href={rota(lang, 'projetos', p.slug)}>{p.data.titulo}</a></Item>
+          <p class="resumo">{p.data.resumo}</p>
+          {p.data.metricas.length > 0 && (
+            <dl class="metricas">
+              {p.data.metricas.map((m) => (
+                <div class="metrica">
+                  <dt>{m.valor}</dt>
+                  <dd>{m.legenda}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+          <p class="stack mono">{p.data.stack.join(' · ')}</p>
+          <a class="ler" href={rota(lang, 'projetos', p.slug)} aria-hidden="true" tabindex="-1">{ler}</a>
+        </article>
+      ))}
+    </div>
+    <ul class="construcao">
+      {construcao.map((p) => (
+        <li>
+          <StatusTag status="em-construcao" lang={lang} />
+          <Item class="nome"><a href={rota(lang, 'projetos', p.slug)}>{p.data.titulo}</a></Item>
+          <p>{p.data.resumo}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<style>
+  .projetos { padding-top: 72px; }
+  .grade { padding-bottom: 72px; border-bottom: 1px solid var(--linha); }
+  .titulo-secao { font-size: 28px; font-weight: 400; letter-spacing: -0.02em; margin-bottom: 32px; }
+  /* mesma grade do hero: a linha vertical continua alinhada */
+  .grade { display: grid; grid-template-columns: 1.75fr 1fr; }
+  .largo { padding-right: 40px; }
+  .construcao { padding-left: 40px; border-left: 1px solid var(--linha); }
+  .largo { display: grid; gap: 16px; align-content: start; }
+  .destaque { background: var(--musgo-2); border-radius: var(--raio); padding: 32px; }
+  .destaque .nome { font-size: 23px; font-weight: 400; letter-spacing: -0.015em; margin-top: 16px; }
+  .nome a { text-decoration: none; }
+  .nome a:hover { text-decoration: underline; }
+  .resumo { color: var(--cinza-2); margin: 8px 0 0; }
+  .metricas { display: flex; flex-wrap: wrap; gap: 16px 56px; margin: 32px 0 0; }
+  .metrica dt { font-size: 32px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; }
+  .metrica dd { margin: 4px 0 0; color: var(--cinza-2); font-size: 14px; }
+  .stack { margin: 28px 0 0; font-size: 13px; color: var(--cinza-2); }
+  .ler { display: inline-block; margin-top: 20px; font-size: 15px; font-weight: 500; }
+  .construcao { list-style: none; margin: 0; padding-block: 0; }
+  .construcao li { padding: 20px 0; border-top: 1px solid var(--linha); }
+  .construcao li:first-child { border-top: 0; padding-top: 4px; }
+  .construcao .nome { font-size: 17px; font-weight: 500; margin-top: 10px; }
+  .construcao p { margin: 6px 0 0; color: var(--cinza-2); font-size: 15px; }
+
+  @media (max-width: 760px) {
+    .projetos { padding-block: 48px; }
+    .grade { grid-template-columns: 1fr; gap: 32px; }
+    .largo { padding-right: 0; }
+    .construcao { padding-left: 0; border-left: 0; }
+    .destaque { padding: 24px; }
+  }
+</style>
