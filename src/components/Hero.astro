@@ -1,6 +1,8 @@
 ---
 import { rota, type Lang } from '../i18n/ui';
+import { Image } from 'astro:assets';
 import Spec from './Spec.astro';
+import foto from '../assets/foto-helder.jpg';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -39,8 +41,8 @@ const textos = {
     </div>
   </div>
   <div class="lado">
-    <!-- PENDENTE: trocar pelo retrato real (public/img/foto.jpg, ~4:5) -->
-    <img class="foto" src="/img/foto-placeholder.svg" alt={textos.foto} width="400" height="500" />
+    <Image class="foto" src={foto} alt={textos.foto} width={400} height={500} widths={[260, 400, 800]}
+      sizes="(max-width: 760px) 260px, 400px" loading="eager" fetchpriority="high" />
     <Spec lang={lang} />
   </div>
 </section>
