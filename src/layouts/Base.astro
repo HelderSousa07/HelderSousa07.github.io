@@ -1,0 +1,54 @@
+---
+import { Font } from 'astro:assets';
+import Header from '../components/Header.astro';
+import { t, type Lang } from '../i18n/ui';
+import '../styles/global.css';
+
+interface Props {
+  lang: Lang;
+  titulo: string;
+  descricao: string;
+  /** URL da mesma página na outra língua; ausente quando não há par. */
+  alternativa?: string;
+}
+
+const { lang, titulo, descricao, alternativa } = Astro.props;
+const canonica = new URL(Astro.url.pathname, Astro.site);
+const outra: Lang = lang === 'pt' ? 'en' : 'pt';
+const hreflang = { pt: 'pt-BR', en: 'en' } as const;
+const tituloCompleto = titulo === 'Helder Sousa' ? titulo : `${titulo} · Helder Sousa`;
+const urlPt = lang === 'pt' ? canonica : alternativa && new URL(alternativa, Astro.site);
+---
+<!doctype html>
+<html lang={hreflang[lang]}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonica} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {alternativa && (
+      <>
+        <link rel="alternate" hreflang={hreflang[lang]} href={canonica} />
+        <link rel="alternate" hreflang={hreflang[outra]} href={new URL(alternativa, Astro.site)} />
+        <link rel="alternate" hreflang="x-default" href={urlPt} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonica} />
+    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    <meta property="og:locale" content={lang === 'pt' ? 'pt_BR' : 'en_US'} />
+    <Font cssVariable="--fonte-texto" preload />
+    <Font cssVariable="--fonte-mono" />
+  </head>
+  <body>
+    <a class="pular" href="#principal">{t(lang, 'nav.pular')}</a>
+    <Header lang={lang} alternativa={alternativa} />
+    <main id="principal">
+      <slot />
+    </main>
+  </body>
+</html>

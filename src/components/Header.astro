@@ -1,0 +1,35 @@
+---
+import { t, rota, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; alternativa?: string }
+const { lang, alternativa } = Astro.props;
+const href = (l: Lang) => (l === lang ? Astro.url.pathname : (alternativa ?? rota(l, 'home')));
+---
+<header class="container cabecalho">
+  <a class="nome" href={rota(lang, 'home')}>Helder Sousa<span class="ponto" aria-hidden="true">.</span></a>
+  <nav aria-label={t(lang, 'nav.principal')}>
+    <a href={`${rota(lang, 'home')}#sobre`}>{t(lang, 'nav.sobre')}</a>
+    <a href={rota(lang, 'projetos')}>{t(lang, 'nav.projetos')}</a>
+    <a href={rota(lang, 'conteudo')}>{t(lang, 'nav.conteudo')}</a>
+    <span class="idioma mono" role="group" aria-label={t(lang, 'nav.idioma')}>
+      <a href={href('pt')} hreflang="pt-BR" aria-current={lang === 'pt' ? 'true' : undefined}>pt</a>
+      <span aria-hidden="true">/</span>
+      <a href={href('en')} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>en</a>
+    </span>
+  </nav>
+</header>
+
+<style>
+  .cabecalho {
+    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+    gap: 8px 24px; padding-block: 28px;
+  }
+  .nome { font-weight: 500; font-size: 18px; text-decoration: none; letter-spacing: -0.01em; }
+  .ponto { color: var(--floresta); }
+  nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 22px; font-size: 15px; }
+  nav > a { color: var(--cinza-2); text-decoration: none; }
+  nav > a:hover { color: var(--tinta); text-decoration: underline; }
+  .idioma { color: var(--floresta); font-size: 13px; display: inline-flex; gap: 6px; }
+  .idioma a { text-decoration: none; }
+  .idioma a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+</style>

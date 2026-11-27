@@ -1,0 +1,18 @@
+:root {
+  --papel: #fafaf7;
+  --tinta: #161a17;
+  --floresta: #2b5a44;
+  --musgo: #e3ebe4;
+  --musgo-2: #eef2ec;
+  --cinza-2: #4b514b;
+  /* briefing: #7B8079 e #94701F; escurecidos para passar contraste AA (4.5:1) como texto */
+  --cinza-3: #696d67;
+  --linha: #e4e6e0;
+  --ambar: #85651c;
+  --ambar-fundo: #f1eee4;
+  --spec-fundo: #f2f3ee;
+
+  --raio: 10px;
+  --largura: 1120px;
+  --margem: clamp(20px, 5vw, 40px);
+}

@@ -1,0 +1,44 @@
+import { test, expect } from '@playwright/test';
+import AxeBuilder from '@axe-core/playwright';
+import { ROTAS } from './rotas';
+
+test('cabeçalho mostra nome e navegação', async ({ page }) => {
+  await page.goto('/');
+  const header = page.getByRole('banner');
+  await expect(header.getByRole('link', { name: 'Helder Sousa' })).toBeVisible();
+  for (const nome of ['Sobre', 'Projetos', 'Conteúdo']) {
+    await expect(header.getByRole('link', { name: nome, exact: true })).toBeVisible();
+  }
+});
+
+test('alternador de idioma vai e volta', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('html')).toHaveAttribute('lang', 'pt-BR');
+  await page.getByRole('link', { name: 'en', exact: true }).click();
+  await expect(page).toHaveURL(/\/en\/$/);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
+  await page.getByRole('link', { name: 'pt', exact: true }).click();
+  await expect(page).toHaveURL(/localhost:4321\/$/);
+});
+
+test('rota inexistente mostra a 404 com link para a home', async ({ page }) => {
+  const resp = await page.goto('/nao-existe/');
+  expect(resp?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('não existe');
+  await expect(page.getByRole('main').getByRole('link', { name: /início/i })).toHaveAttribute('href', '/');
+});
+
+for (const rota of ROTAS) {
+  test(`sem overflow a 360px: ${rota}`, async ({ page }) => {
+    await page.setViewportSize({ width: 360, height: 800 });
+    await page.goto(rota);
+    const [sw, cw] = await page.evaluate(() => [document.documentElement.scrollWidth, document.documentElement.clientWidth]);
+    expect(sw).toBeLessThanOrEqual(cw);
+  });
+
+  test(`acessibilidade (axe): ${rota}`, async ({ page }) => {
+    await page.goto(rota);
+    const r = await new AxeBuilder({ page }).analyze();
+    expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  });
+}
