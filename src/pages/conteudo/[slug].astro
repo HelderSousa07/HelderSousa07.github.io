@@ -1,0 +1,15 @@
+---
+import ConteudoPagina from '../../components/ConteudoPagina.astro';
+import { conteudoPorLang, type Item } from '../../lib/conteudo';
+
+export async function getStaticPaths() {
+  const ptItens = await conteudoPorLang('pt');
+  const enItens = await conteudoPorLang('en');
+  return ptItens.map((item) => {
+    const en = enItens.find((e) => e.slug === item.slug)!.href;
+    return { params: { slug: item.slug }, props: { item, alternativa: en.startsWith('/en/') ? en : undefined } };
+  });
+}
+const { item, alternativa } = Astro.props as { item: Item; alternativa?: string };
+---
+<ConteudoPagina item={item} lang="pt" alternativa={alternativa} />

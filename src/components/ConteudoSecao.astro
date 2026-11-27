@@ -1,0 +1,36 @@
+---
+import ConteudoLista from './ConteudoLista.astro';
+import Filtros from './Filtros.astro';
+import { conteudoPorLang, temasDe } from '../lib/conteudo';
+import { rota, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; /** página /conteudo: título h1 e filtros; na home: 3 últimos */ pagina?: boolean }
+const { lang, pagina = false } = Astro.props;
+const todos = await conteudoPorLang(lang);
+const itens = pagina ? todos : todos.slice(0, 3);
+const Titulo = pagina ? 'h1' : 'h2';
+const tx = {
+  pt: { titulo: pagina ? 'Conteúdo' : 'Últimos conteúdos', intro: 'Artigos, guias, prompts e Reels sobre testar IA e usar IA para testar.', todos: 'Ver tudo' },
+  en: { titulo: pagina ? 'Content' : 'Latest content', intro: 'Articles, guides, prompts and Reels on testing AI and using AI to test.', todos: 'See all' },
+}[lang];
+---
+<section class:list={['container', 'conteudo', { ultimos: !pagina }]}>
+  <div class="topo">
+    <Titulo class="titulo-secao">{tx.titulo}</Titulo>
+    {!pagina && <a href={rota(lang, 'conteudo')}>{tx.todos}</a>}
+  </div>
+  {pagina && <p class="intro">{tx.intro}</p>}
+  {lang === 'en' && <p class="aviso mono">Content in Portuguese</p>}
+  {pagina && <Filtros temas={temasDe(todos)} lang={lang} />}
+  <ConteudoLista itens={itens} lang={lang} />
+</section>
+
+<style>
+  .conteudo { padding-block: 72px; }
+  .topo { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 28px; }
+  .topo a { font-size: 15px; color: var(--cinza-2); }
+  .titulo-secao { font-size: 28px; font-weight: 400; letter-spacing: -0.02em; }
+  .intro { color: var(--cinza-2); margin: -12px 0 28px; }
+  .aviso { font-size: 13px; color: var(--floresta); margin: -8px 0 24px; }
+  @media (max-width: 760px) { .conteudo { padding-block: 48px; } }
+</style>

@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import ConteudoPagina from '../../../components/ConteudoPagina.astro';
+import type { Item } from '../../../lib/conteudo';
+
+// Só existe página EN para itens com arquivo em src/content/conteudo/en/.
+export async function getStaticPaths() {
+  const en = (await getCollection('conteudo')).filter((c) => c.id.startsWith('en/'));
+  return en.map((c) => {
+    const slug = c.id.slice(3);
+    return { params: { slug }, props: { item: { ...c, slug, href: `/en/content/${slug}/` } } };
+  });
+}
+const { item } = Astro.props as { item: Item };
+---
+<ConteudoPagina item={item} lang="en" alternativa={`/conteudo/${item.slug}/`} />

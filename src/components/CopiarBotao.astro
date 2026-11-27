@@ -1,0 +1,53 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props { texto: string; lang: Lang; titulo?: string }
+const { texto, lang, titulo } = Astro.props;
+const tx = {
+  pt: { copiar: '⧉ copiar', ok: '✓ copiado', erro: 'Não foi possível copiar' },
+  en: { copiar: '⧉ copy', ok: '✓ copied', erro: 'Could not copy' },
+}[lang];
+---
+<span class="copiar-bloco">
+  <button
+    type="button"
+    class="copiar mono"
+    data-copiar
+    data-ok={tx.ok}
+    data-erro={tx.erro}
+    aria-label={titulo ? `${tx.copiar.slice(2)}: ${titulo}` : undefined}
+  >{tx.copiar}</button>
+  <template>{texto}</template>
+</span>
+
+<script>
+  document.addEventListener('click', async (e) => {
+    const botao = (e.target as Element).closest<HTMLButtonElement>('[data-copiar]');
+    if (!botao) return;
+    const texto = (botao.nextElementSibling as HTMLTemplateElement).content.textContent ?? '';
+    const original = botao.dataset.original ?? botao.textContent!;
+    botao.dataset.original = original;
+    const rotulo = botao.getAttribute('aria-label');
+    let msg: string;
+    try {
+      await navigator.clipboard.writeText(texto);
+      msg = botao.dataset.ok!;
+    } catch {
+      msg = botao.dataset.erro!;
+    }
+    botao.textContent = msg;
+    if (rotulo) botao.setAttribute('aria-label', msg);
+    setTimeout(() => {
+      botao.textContent = original;
+      if (rotulo) botao.setAttribute('aria-label', rotulo);
+    }, 2500);
+  });
+</script>
+
+<style>
+  .copiar {
+    font: inherit; font-family: var(--fonte-mono); font-size: 13px;
+    color: var(--floresta); background: none; border: 0; padding: 4px 0; cursor: pointer;
+  }
+  .copiar:hover { text-decoration: underline; text-underline-offset: 3px; }
+</style>

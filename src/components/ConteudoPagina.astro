@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CopiarBotao from './CopiarBotao.astro';
+import type { Item } from '../lib/conteudo';
+import { rota, type Lang } from '../i18n/ui';
+
+interface Props { item: Item; lang: Lang; alternativa?: string }
+const { item, lang, alternativa } = Astro.props;
+const { data } = item;
+const { Content } = await render(item);
+const formato = new Intl.DateTimeFormat(lang === 'pt' ? 'pt-BR' : 'en', { dateStyle: 'long', timeZone: 'UTC' });
+const tx = {
+  pt: { voltar: 'Todo o conteúdo', instagram: 'Assistir no Instagram', capa: 'Capa do reel' },
+  en: { voltar: 'All content', instagram: 'Watch on Instagram', capa: 'Reel cover' },
+}[lang];
+const meta = [formato.format(data.data), data.leitura ?? data.duracao].filter(Boolean).join(' · ');
+---
+<Base lang={lang} titulo={data.titulo} descricao={data.resumo} alternativa={alternativa}>
+  <article class="container item">
+    <a class="voltar" href={rota(lang, 'conteudo')}>{tx.voltar}</a>
+    <header>
+      <p class="tipo mono">{data.tipo} · {data.temas.join(', ')}</p>
+      <h1>{data.titulo}</h1>
+      <p class="resumo">{data.resumo}</p>
+      <p class="meta mono">{meta}</p>
+    </header>
+
+    {data.tipo === 'prompt' && (
+      <div class="prompt-bloco">
+        <CopiarBotao texto={item.body?.trim() ?? ''} lang={lang} />
+        <pre class="prompt">{item.body?.trim()}</pre>
+      </div>
+    )}
+
+    {data.tipo === 'reel' && data.capa && (
+      <div class="reel">
+        <a class="capa" href={data.instagram}>
+          <Image src={data.capa} alt={`${tx.capa}: ${data.titulo}`} width={270} />
+        </a>
+        <p><a href={data.instagram}>{tx.instagram}</a></p>
+      </div>
+    )}
+
+    {data.tipo !== 'prompt' && <div class="corpo"><Content /></div>}
+  </article>
+</Base>
+
+<style>
+  .item { padding-block: 40px 96px; }
+  .voltar { font-size: 15px; color: var(--cinza-2); }
+  header { padding: 32px 0 32px; border-bottom: 1px solid var(--linha); margin-bottom: 32px; }
+  .tipo { color: var(--floresta); font-size: 13px; margin: 0; }
+  h1 { font-size: clamp(32px, 5vw, 44px); font-weight: 300; letter-spacing: -0.035em; margin-top: 12px; max-width: 24ch; }
+  .resumo { color: var(--cinza-2); font-size: 18px; margin: 16px 0 0; }
+  .meta { font-size: 13px; color: var(--cinza-2); margin: 16px 0 0; }
+  .prompt-bloco { max-width: 76ch; }
+  .prompt {
+    background: var(--spec-fundo); border-radius: var(--raio); padding: 20px;
+    font-family: var(--fonte-mono); font-size: 14px; line-height: 1.7;
+    white-space: pre-wrap; overflow-wrap: anywhere; margin: 8px 0 0;
+  }
+  .reel { margin-bottom: 32px; }
+  .capa { display: inline-block; border-radius: var(--raio); overflow: hidden; }
+  .capa :global(img) { width: 270px; height: auto; }
+  .corpo { max-width: 68ch; }
+  .corpo :global(h2) { font-size: 23px; font-weight: 400; margin-top: 40px; }
+  .corpo :global(p), .corpo :global(li) { color: var(--cinza-2); }
+</style>

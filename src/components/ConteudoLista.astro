@@ -1,0 +1,41 @@
+---
+import CopiarBotao from './CopiarBotao.astro';
+import { acaoDe, type Item } from '../lib/conteudo';
+import type { Lang } from '../i18n/ui';
+
+interface Props { itens: Item[]; lang: Lang }
+const { itens, lang } = Astro.props;
+const rotuloTipo = {
+  pt: { artigo: 'artigo', guia: 'guia', prompt: 'prompt', reel: 'reel' },
+  en: { artigo: 'article', guia: 'guide', prompt: 'prompt', reel: 'reel' },
+}[lang];
+---
+<ul class="lista">
+  {itens.map((i) => (
+    <li data-tipo={i.data.tipo} data-temas={i.data.temas.join('|')}>
+      <span class="tipo mono">{rotuloTipo[i.data.tipo]}</span>
+      <a class="titulo" href={i.href} lang={lang === 'en' && i.href.startsWith('/conteudo/') ? 'pt-BR' : undefined}>{i.data.titulo}</a>
+      <span class="acao">
+        {i.data.tipo === 'prompt'
+          ? <CopiarBotao texto={i.body?.trim() ?? ''} lang={lang} titulo={i.data.titulo} />
+          : <span class="mono">{acaoDe(i)}</span>}
+      </span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .lista { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid var(--linha); }
+  li {
+    display: grid; grid-template-columns: 9ch 1fr auto; gap: 4px 24px; align-items: baseline;
+    padding: 16px 0; border-top: 1px solid var(--linha);
+  }
+  .tipo { color: var(--floresta); font-size: 13px; }
+  .titulo { text-decoration: none; font-size: 17px; }
+  .titulo:hover { text-decoration: underline; }
+  .acao { font-size: 13px; color: var(--cinza-2); white-space: nowrap; }
+  @media (max-width: 600px) {
+    li { grid-template-columns: 1fr auto; }
+    .tipo { grid-column: 1 / -1; }
+  }
+</style>

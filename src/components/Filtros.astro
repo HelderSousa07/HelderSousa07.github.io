@@ -1,0 +1,81 @@
+---
+import { TIPOS } from '../lib/conteudo';
+import type { Lang } from '../i18n/ui';
+
+interface Props { temas: string[]; lang: Lang }
+const { temas, lang } = Astro.props;
+const tx = {
+  pt: { todos: 'Todos', todosTemas: 'Todos os temas', tipo: 'Filtrar por tipo', tema: 'Filtrar por tema', vazio: 'Nada por aqui ainda.',
+        tipos: { artigo: 'Artigos', guia: 'Guias', prompt: 'Prompts', reel: 'Reels' } },
+  en: { todos: 'All', todosTemas: 'All topics', tipo: 'Filter by type', tema: 'Filter by topic', vazio: 'Nothing here yet.',
+        tipos: { artigo: 'Articles', guia: 'Guides', prompt: 'Prompts', reel: 'Reels' } },
+}[lang];
+---
+<!-- Sem JavaScript os filtros ficam escondidos e a lista mostra tudo. -->
+<div class="filtros" data-filtros hidden>
+  <div class="grupo" role="group" aria-label={tx.tipo}>
+    <button type="button" class="pilula" data-chave="tipo" data-valor="" aria-pressed="true">{tx.todos}</button>
+    {TIPOS.map((t) => <button type="button" class="pilula" data-chave="tipo" data-valor={t} aria-pressed="false">{tx.tipos[t]}</button>)}
+  </div>
+  <div class="grupo" role="group" aria-label={tx.tema}>
+    <button type="button" class="pilula fina" data-chave="tema" data-valor="" aria-pressed="true">{tx.todosTemas}</button>
+    {temas.map((t) => <button type="button" class="pilula fina" data-chave="tema" data-valor={t} aria-pressed="false">{t}</button>)}
+  </div>
+</div>
+<p class="vazio" data-vazio role="status" hidden>{tx.vazio}</p>
+
+<script>
+  const raiz = document.querySelector<HTMLElement>('[data-filtros]');
+  if (raiz) {
+    const botoes = [...raiz.querySelectorAll<HTMLButtonElement>('button[data-chave]')];
+    const linhas = [...document.querySelectorAll<HTMLElement>('.lista li[data-tipo]')];
+    const vazio = document.querySelector<HTMLElement>('[data-vazio]')!;
+    const validos = (chave: string) => botoes.filter((b) => b.dataset.chave === chave).map((b) => b.dataset.valor!);
+
+    const aplicar = (estado: { tipo: string; tema: string }, gravar: boolean) => {
+      for (const b of botoes) b.setAttribute('aria-pressed', String(estado[b.dataset.chave as 'tipo' | 'tema'] === b.dataset.valor));
+      let visiveis = 0;
+      for (const li of linhas) {
+        const ok = (!estado.tipo || li.dataset.tipo === estado.tipo) &&
+          (!estado.tema || li.dataset.temas!.split('|').includes(estado.tema));
+        li.hidden = !ok;
+        if (ok) visiveis++;
+      }
+      vazio.hidden = visiveis > 0;
+      if (gravar) {
+        const p = new URLSearchParams();
+        if (estado.tipo) p.set('tipo', estado.tipo);
+        if (estado.tema) p.set('tema', estado.tema);
+        const q = p.toString();
+        history.replaceState(null, '', location.pathname + (q ? `?${q}` : ''));
+      }
+    };
+
+    // Valor inválido na URL (ex.: ?tipo=xyz) vira "Todos".
+    const url = new URLSearchParams(location.search);
+    const ler = (chave: string) => { const v = url.get(chave) ?? ''; return validos(chave).includes(v) ? v : ''; };
+    const estado = { tipo: ler('tipo'), tema: ler('tema') };
+
+    raiz.hidden = false;
+    aplicar(estado, false);
+    raiz.addEventListener('click', (e) => {
+      const b = (e.target as Element).closest<HTMLButtonElement>('button[data-chave]');
+      if (!b) return;
+      estado[b.dataset.chave as 'tipo' | 'tema'] = b.dataset.valor!;
+      aplicar(estado, true);
+    });
+  }
+</script>
+
+<style>
+  .filtros { display: grid; gap: 12px; margin-bottom: 28px; }
+  .grupo { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pilula {
+    font: inherit; font-size: 14px; padding: 6px 14px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--linha); background: transparent; color: var(--tinta);
+  }
+  .pilula:hover { border-color: var(--tinta); }
+  .pilula[aria-pressed='true'] { background: var(--tinta); border-color: var(--tinta); color: var(--papel); }
+  .fina { font-size: 13px; padding: 4px 12px; color: var(--cinza-2); }
+  .vazio { color: var(--cinza-2); padding: 24px 0; margin: 0; }
+</style>
