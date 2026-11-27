@@ -16,7 +16,7 @@ const { lang, titulo, descricao, alternativa } = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 const outra: Lang = lang === 'pt' ? 'en' : 'pt';
 const hreflang = { pt: 'pt-BR', en: 'en' } as const;
-const tituloCompleto = titulo === 'Helder Sousa' ? titulo : `${titulo} · Helder Sousa`;
+const tituloCompleto = titulo.startsWith('Helder Sousa') ? titulo : `${titulo} · Helder Sousa`;
 const urlPt = lang === 'pt' ? canonica : alternativa && new URL(alternativa, Astro.site);
 ---
 <!doctype html>
@@ -28,6 +28,7 @@ const urlPt = lang === 'pt' ? canonica : alternativa && new URL(alternativa, Ast
     <meta name="description" content={descricao} />
     <link rel="canonical" href={canonica} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Helder Sousa · Conteúdo" href={new URL('/rss.xml', Astro.site)} />
     {alternativa && (
       <>
         <link rel="alternate" hreflang={hreflang[lang]} href={canonica} />
