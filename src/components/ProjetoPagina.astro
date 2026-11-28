@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import StatusTag from './StatusTag.astro';
+import CopiarBotao from './CopiarBotao.astro';
 import type { Projeto } from '../lib/projetos';
 import { rota, type Lang } from '../i18n/ui';
 
@@ -12,10 +13,30 @@ const { data } = projeto;
 const outra: Lang = lang === 'pt' ? 'en' : 'pt';
 
 const tx = {
-  pt: { voltar: 'Todos os projetos', video: 'Vídeo', linkedin: 'Post no LinkedIn', repo: 'Repositório', verVideo: 'Assistir ao vídeo', verPost: 'Ler o post', breve: 'Em breve.', pendente: 'PENDENTE', demo: 'Demonstração no terminal, sem áudio' },
-  en: { voltar: 'All projects', video: 'Video', linkedin: 'LinkedIn post', repo: 'Repository', verVideo: 'Watch the video', verPost: 'Read the post', breve: 'Coming soon.', pendente: 'PENDING', demo: 'Terminal demo, no audio' },
+  pt: { voltar: 'Todos os projetos', video: 'Vídeo', linkedin: 'Post no LinkedIn', repo: 'Repositório', verVideo: 'Assistir ao vídeo', copiar: 'copiar contexto', autor: 'Projeto de Helder Sousa, QA Lead (testa sistemas de IA e usa IA para testar software).', fonte: 'Fonte', resultados: 'Resultados', pergunta: 'Use o contexto acima para responder. Minha pergunta:', verPost: 'Ler o post', breve: 'Em breve.', pendente: 'PENDENTE', demo: 'Demonstração no terminal, sem áudio' },
+  en: { voltar: 'All projects', video: 'Video', linkedin: 'LinkedIn post', repo: 'Repository', verVideo: 'Watch the video', copiar: 'copy context', autor: 'A project by Helder Sousa, QA Lead (tests AI systems and uses AI to test software).', fonte: 'Source', resultados: 'Results', pergunta: 'Use the context above to answer. My question:', verPost: 'Read the post', breve: 'Coming soon.', pendente: 'PENDING', demo: 'Terminal demo, no audio' },
 }[lang];
 const vazio = data.rascunho ? tx.pendente : tx.breve;
+const abs = (u: string) => new URL(u, Astro.site).href;
+// Markdown pronto para colar num LLM: dados do projeto + corpo + espaço para a pergunta.
+const contexto = [
+  `# ${data.titulo}`,
+  tx.autor,
+  `${tx.fonte}: ${abs(Astro.url.pathname)}`,
+  '',
+  data.resumo,
+  '',
+  data.metricas.length ? `${tx.resultados}: ${data.metricas.map((m) => `${m.valor} (${m.legenda})`).join('; ')}` : '',
+  `Stack: ${data.stack.join(', ')}`,
+  data.links.repo ? `${tx.repo}: ${data.links.repo}` : '',
+  data.links.video ? `${tx.video}: ${abs(data.links.video)}` : '',
+  '',
+  projeto.body?.trim() ?? '',
+  '',
+  '---',
+  tx.pergunta,
+  '',
+].filter((l, i, a) => l !== '' || a[i - 1] !== '').join('\n');
 ---
 <Base lang={lang} titulo={data.titulo} descricao={data.resumo} alternativa={rota(outra, 'projetos', projeto.slug)} rascunho={data.rascunho}>
   <article class="container projeto">
@@ -30,7 +51,10 @@ const vazio = data.rascunho ? tx.pendente : tx.breve;
         </dl>
       )}
       <p class="stack mono">{data.stack.join(' · ')}</p>
-      {data.links.repo && <p><a href={data.links.repo}>{tx.repo}</a></p>}
+      <p class="acoes">
+        {data.links.repo && <a class="botao cheio" href={data.links.repo}>{tx.repo}</a>}
+        <CopiarBotao texto={contexto} lang={lang} rotulo={tx.copiar} />
+      </p>
     </header>
     <div class="corpo">
       <Content />
@@ -58,6 +82,15 @@ const vazio = data.rascunho ? tx.pendente : tx.breve;
   .metricas dt { font-size: 32px; font-weight: 300; letter-spacing: -0.03em; line-height: 1.1; }
   .metricas dd { margin: 4px 0 0; color: var(--cinza-2); font-size: 14px; }
   .stack { font-size: 13px; color: var(--cinza-2); margin: 24px 0 0; }
+  /* mesmos botões do hero e do contato */
+  .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 0; }
+  .botao, .acoes :global(.copiar) {
+    display: inline-block; padding: 11px 22px; border-radius: 999px; border: 1px solid var(--tinta);
+    font-family: inherit; font-size: 15px; font-weight: 500; line-height: inherit; text-decoration: none; color: var(--tinta);
+  }
+  .cheio { background: var(--tinta); color: var(--papel); }
+  .cheio:hover { background: var(--floresta); border-color: var(--floresta); }
+  .acoes :global(.copiar:hover) { background: var(--musgo-2); text-decoration: none; }
   .corpo { max-width: 68ch; }
   .corpo :global(h2) { font-size: 23px; font-weight: 400; letter-spacing: -0.015em; margin-top: 48px; }
   .corpo :global(p) { color: var(--cinza-2); }

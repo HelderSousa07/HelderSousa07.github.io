@@ -1,12 +1,13 @@
 ---
 import type { Lang } from '../i18n/ui';
 
-interface Props { texto: string; lang: Lang; titulo?: string }
-const { texto, lang, titulo } = Astro.props;
+interface Props { texto: string; lang: Lang; titulo?: string; rotulo?: string }
+const { texto, lang, titulo, rotulo } = Astro.props;
 const tx = {
   pt: { copiar: '⧉ copiar', ok: '✓ copiado', erro: 'Não foi possível copiar' },
   en: { copiar: '⧉ copy', ok: '✓ copied', erro: 'Could not copy' },
 }[lang];
+const nome = rotulo ?? tx.copiar.slice(2);
 ---
 <span class="copiar-bloco">
   <button
@@ -15,8 +16,8 @@ const tx = {
     data-copiar
     data-ok={tx.ok}
     data-erro={tx.erro}
-    aria-label={titulo ? `${tx.copiar.slice(2)}: ${titulo}` : undefined}
-  >{tx.copiar}</button>
+    aria-label={titulo ? `${nome}: ${titulo}` : undefined}
+  >⧉ {nome}</button>
   <template>{texto}</template>
 </span>
 
