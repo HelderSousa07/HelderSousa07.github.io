@@ -13,7 +13,7 @@ const projetos = defineCollection({
     metricas: z.array(z.object({ valor: z.string(), legenda: z.string() })).default([]),
     stack: z.array(z.string()),
     links: z
-      .object({ repo: z.url().optional(), video: z.url().optional(), linkedin: z.url().optional() })
+      .object({ repo: z.url().optional(), video: z.union([z.url(), z.string().regex(/^\/.+\.mp4$/)]).optional(), linkedin: z.url().optional() })
       .default({}),
     ordem: z.number(),
     rascunho: z.boolean().default(false),

@@ -33,9 +33,9 @@ test('páginas com par têm hreflang pt-BR, en e x-default', async ({ page }) =>
   }
 });
 
-// Hoje todo conteúdo e projeto é rascunho: nenhum deles pode sair em feed, sitemap ou llms.txt.
-const RASCUNHOS = ['/conteudo/prompt-cenarios-de-teste/', '/conteudo/guia-golden-dataset/', '/conteudo/reel-llm-as-judge/',
-  '/projetos/agente-casos-de-teste/', '/en/projects/agente-casos-de-teste/'];
+// Rascunhos não podem sair em feed, sitemap ou llms.txt; o projeto publicado precisa sair.
+const RASCUNHOS = ['/conteudo/prompt-cenarios-de-teste/', '/conteudo/guia-golden-dataset/', '/conteudo/reel-llm-as-judge/'];
+const PUBLICADOS = ['/projetos/agente-casos-de-teste/', '/en/projects/agente-casos-de-teste/'];
 
 test('/rss.xml é um feed válido, sem rascunhos', async ({ page, request }) => {
   const r = await request.get('/rss.xml');
@@ -57,6 +57,7 @@ test('sitemap tem as páginas principais e nenhum rascunho', async ({ request })
   const xml = await (await request.get('/sitemap-0.xml')).text();
   for (const p of ['/', '/en/', '/projetos/', '/conteudo/']) expect(xml).toContain(`<loc>https://heldersousa07.github.io${p}</loc>`);
   for (const r of RASCUNHOS) expect(xml).not.toContain(`https://heldersousa07.github.io${r}<`);
+  for (const p of PUBLICADOS) expect(xml).toContain(`https://heldersousa07.github.io${p}<`);
 });
 
 test('/llms.txt descreve o site e não lista rascunhos', async ({ request }) => {
@@ -65,13 +66,16 @@ test('/llms.txt descreve o site e não lista rascunhos', async ({ request }) => 
   const txt = await r.text();
   expect(txt.startsWith('# Helder Sousa')).toBe(true);
   for (const p of RASCUNHOS) expect(txt).not.toContain(p);
+  expect(txt).toContain(PUBLICADOS[0]); // llms.txt só lista a versão PT
 });
 
 test('página de rascunho tem noindex; página publicada não', async ({ page }) => {
   await page.goto('/conteudo/guia-golden-dataset/');
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-  await page.goto('/projetos/agente-casos-de-teste/');
-  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  for (const p of ['/', ...PUBLICADOS]) {
+    await page.goto(p);
+    await expect(page.locator('meta[name="robots"]'), p).toHaveCount(0);
+  }
   await page.goto('/');
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });

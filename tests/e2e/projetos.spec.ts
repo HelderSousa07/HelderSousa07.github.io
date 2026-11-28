@@ -15,8 +15,8 @@ test('home: publicado em destaque com métricas, em construção na coluna estre
 });
 
 const secoes = {
-  pt: ['Problema', 'O que fiz no trabalho e resultado', 'Versão pública e repositório', 'Como eu testo a própria IA', 'Vídeo', 'Post no LinkedIn'],
-  en: ['Problem', 'What I did and the result', 'Public version and repo', 'How I test the AI itself', 'Video', 'LinkedIn post'],
+  pt: ['Problema', 'O que fiz no trabalho e resultado', 'Versão pública e repositório', 'Como eu testo a própria IA', 'O que levo para qualquer time', 'Vídeo', 'Post no LinkedIn'],
+  en: ['Problem', 'What I did and the result', 'Public version and repo', 'How I test the AI itself', 'What I take to any team', 'Video', 'LinkedIn post'],
 };
 
 test('página de projeto PT segue a ordem fixa', async ({ page }) => {

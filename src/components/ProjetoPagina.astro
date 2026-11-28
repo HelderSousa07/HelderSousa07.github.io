@@ -12,8 +12,8 @@ const { data } = projeto;
 const outra: Lang = lang === 'pt' ? 'en' : 'pt';
 
 const tx = {
-  pt: { voltar: 'Todos os projetos', video: 'Vídeo', linkedin: 'Post no LinkedIn', repo: 'Repositório', verVideo: 'Assistir ao vídeo', verPost: 'Ler o post', breve: 'Em breve.', pendente: 'PENDENTE' },
-  en: { voltar: 'All projects', video: 'Video', linkedin: 'LinkedIn post', repo: 'Repository', verVideo: 'Watch the video', verPost: 'Read the post', breve: 'Coming soon.', pendente: 'PENDING' },
+  pt: { voltar: 'Todos os projetos', video: 'Vídeo', linkedin: 'Post no LinkedIn', repo: 'Repositório', verVideo: 'Assistir ao vídeo', verPost: 'Ler o post', breve: 'Em breve.', pendente: 'PENDENTE', demo: 'Demonstração no terminal, sem áudio' },
+  en: { voltar: 'All projects', video: 'Video', linkedin: 'LinkedIn post', repo: 'Repository', verVideo: 'Watch the video', verPost: 'Read the post', breve: 'Coming soon.', pendente: 'PENDING', demo: 'Terminal demo, no audio' },
 }[lang];
 const vazio = data.rascunho ? tx.pendente : tx.breve;
 ---
@@ -35,7 +35,13 @@ const vazio = data.rascunho ? tx.pendente : tx.breve;
     <div class="corpo">
       <Content />
       <h2>{tx.video}</h2>
-      <p>{data.links.video ? <a href={data.links.video}>{tx.verVideo}</a> : vazio}</p>
+      {data.links.video?.startsWith('/') ? (
+        <video controls preload="none" width="1200" height="680" poster={data.links.video.replace(/\.mp4$/, '.jpg')} aria-label={tx.demo}>
+          <source src={data.links.video} type="video/mp4" />
+        </video>
+      ) : (
+        <p>{data.links.video ? <a href={data.links.video}>{tx.verVideo}</a> : vazio}</p>
+      )}
       <h2>{tx.linkedin}</h2>
       <p>{data.links.linkedin ? <a href={data.links.linkedin}>{tx.verPost}</a> : vazio}</p>
     </div>
@@ -55,4 +61,9 @@ const vazio = data.rascunho ? tx.pendente : tx.breve;
   .corpo { max-width: 68ch; }
   .corpo :global(h2) { font-size: 23px; font-weight: 400; letter-spacing: -0.015em; margin-top: 48px; }
   .corpo :global(p) { color: var(--cinza-2); }
+  .corpo :global(table) { border-collapse: collapse; margin: 24px 0; font-size: 15px; }
+  .corpo :global(th), .corpo :global(td) { text-align: left; padding: 8px 24px 8px 0; border-bottom: 1px solid var(--linha); }
+  .corpo :global(th) { font-weight: 500; }
+  .corpo :global(td) { color: var(--cinza-2); }
+  video { width: 100%; height: auto; border: 1px solid var(--linha); border-radius: 8px; }
 </style>
