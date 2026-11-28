@@ -4,7 +4,7 @@ import { conteudoPorLang } from '../lib/conteudo';
 import { t } from '../i18n/ui';
 
 export async function GET(context: APIContext) {
-  const itens = await conteudoPorLang('pt');
+  const itens = (await conteudoPorLang('pt')).filter((i) => !i.data.rascunho);
   return rss({
     title: 'Helder Sousa · Conteúdo',
     description: t('pt', 'site.descricao'),

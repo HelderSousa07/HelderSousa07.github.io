@@ -6,17 +6,17 @@ import { rota, t } from '../i18n/ui';
 // Resumo do site em Markdown para assistentes de IA (formato llmstxt.org).
 export async function GET({ site }: APIContext) {
   const url = (caminho: string) => new URL(caminho, site).href;
-  const projetos = await projetosPorLang('pt');
-  const conteudo = await conteudoPorLang('pt');
+  const projetos = (await projetosPorLang('pt')).filter((p) => !p.data.rascunho);
+  const conteudo = (await conteudoPorLang('pt')).filter((i) => !i.data.rascunho);
   const linhas = [
     '# Helder Sousa',
     '',
     `> ${t('pt', 'site.descricao')} Site em português, com a parte de carreira também em inglês (${url('/en/')}).`,
     '',
-    '## Projetos',
+    ...(projetos.length ? ['## Projetos'] : []),
     ...projetos.map((p) => `- [${p.data.titulo}](${url(rota('pt', 'projetos', p.slug))}): ${p.data.resumo}`),
     '',
-    '## Conteúdo',
+    ...(conteudo.length ? ['## Conteúdo'] : []),
     ...conteudo.map((i) => `- [${i.data.titulo}](${url(i.href)}): ${i.data.resumo}`),
     '',
   ];

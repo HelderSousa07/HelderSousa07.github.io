@@ -33,31 +33,45 @@ test('páginas com par têm hreflang pt-BR, en e x-default', async ({ page }) =>
   }
 });
 
-test('/rss.xml é um feed válido com os itens de conteúdo', async ({ page, request }) => {
+// Hoje todo conteúdo e projeto é rascunho: nenhum deles pode sair em feed, sitemap ou llms.txt.
+const RASCUNHOS = ['/conteudo/prompt-cenarios-de-teste/', '/conteudo/guia-golden-dataset/', '/conteudo/reel-llm-as-judge/',
+  '/projetos/agente-casos-de-teste/', '/en/projects/agente-casos-de-teste/'];
+
+test('/rss.xml é um feed válido, sem rascunhos', async ({ page, request }) => {
   const r = await request.get('/rss.xml');
   expect(r.status()).toBe(200);
   const xml = await r.text();
   await page.goto('/');
-  const itens = await page.evaluate((x) => {
+  const links = await page.evaluate((x) => {
     const doc = new DOMParser().parseFromString(x, 'application/xml');
-    if (doc.querySelector('parsererror')) return null;
+    if (doc.querySelector('parsererror') || !doc.querySelector('rss > channel > title')) return null;
     return [...doc.querySelectorAll('item > link')].map((l) => new URL(l.textContent!).pathname);
   }, xml);
-  expect(itens).not.toBeNull();
-  expect(itens).toEqual(expect.arrayContaining(['/conteudo/prompt-cenarios-de-teste/', '/conteudo/guia-golden-dataset/', '/conteudo/reel-llm-as-judge/']));
+  expect(links).not.toBeNull();
+  for (const r of RASCUNHOS) expect(links).not.toContain(r);
   await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute('href', /\/rss\.xml$/);
 });
 
-test('/sitemap-index.xml existe', async ({ request }) => {
+test('sitemap tem as páginas principais e nenhum rascunho', async ({ request }) => {
   expect((await request.get('/sitemap-index.xml')).status()).toBe(200);
+  const xml = await (await request.get('/sitemap-0.xml')).text();
+  for (const p of ['/', '/en/', '/projetos/', '/conteudo/']) expect(xml).toContain(`<loc>https://heldersousa07.github.io${p}</loc>`);
+  for (const r of RASCUNHOS) expect(xml).not.toContain(`https://heldersousa07.github.io${r}<`);
 });
 
-test('/llms.txt descreve o site e lista projetos e conteúdos', async ({ request }) => {
+test('/llms.txt descreve o site e não lista rascunhos', async ({ request }) => {
   const r = await request.get('/llms.txt');
   expect(r.status()).toBe(200);
   const txt = await r.text();
   expect(txt.startsWith('# Helder Sousa')).toBe(true);
-  for (const caminho of ['/projetos/agente-casos-de-teste/', '/conteudo/prompt-cenarios-de-teste/', '/conteudo/guia-golden-dataset/', '/conteudo/reel-llm-as-judge/']) {
-    expect(txt).toContain(`https://heldersousa07.github.io${caminho}`);
-  }
+  for (const p of RASCUNHOS) expect(txt).not.toContain(p);
+});
+
+test('página de rascunho tem noindex; página publicada não', async ({ page }) => {
+  await page.goto('/conteudo/guia-golden-dataset/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await page.goto('/projetos/agente-casos-de-teste/');
+  await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  await page.goto('/');
+  await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });

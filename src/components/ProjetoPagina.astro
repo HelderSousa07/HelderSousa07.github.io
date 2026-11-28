@@ -17,7 +17,7 @@ const tx = {
 }[lang];
 const vazio = data.rascunho ? tx.pendente : tx.breve;
 ---
-<Base lang={lang} titulo={data.titulo} descricao={data.resumo} alternativa={rota(outra, 'projetos', projeto.slug)}>
+<Base lang={lang} titulo={data.titulo} descricao={data.resumo} alternativa={rota(outra, 'projetos', projeto.slug)} rascunho={data.rascunho}>
   <article class="container projeto">
     <a class="voltar" href={rota(lang, 'projetos')}>{tx.voltar}</a>
     <header>

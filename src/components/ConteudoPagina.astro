@@ -17,7 +17,7 @@ const tx = {
 }[lang];
 const meta = [formato.format(data.data), data.leitura ?? data.duracao].filter(Boolean).join(' · ');
 ---
-<Base lang={lang} titulo={data.titulo} descricao={data.resumo} alternativa={alternativa}>
+<Base lang={lang} titulo={data.titulo} descricao={data.resumo} alternativa={alternativa} rascunho={data.rascunho}>
   <article class="container item">
     <a class="voltar" href={rota(lang, 'conteudo')}>{tx.voltar}</a>
     <header>
