@@ -30,8 +30,7 @@ This study came from a real problem at work. Over three versions I built a tool 
 fetches the task from Jira, checks the product wiki and sends the reviewed cases straight
 to Zephyr. Writing the scenarios went from 3–4 days down to 1 day, with almost twice the
 coverage. How I got there, and what each version taught me, is in the article
-[How I cut test case writing from 3 days to 1](/conteudo/como-construi-o-agente-de-casos-de-teste/)
-(in Portuguese).
+[How I cut test case writing from 3 days to 1](/en/content/como-construi-o-agente-de-casos-de-teste/).
 
 ## Public version and repo
 
