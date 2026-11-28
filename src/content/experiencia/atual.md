@@ -1,6 +1,5 @@
 ---
-# O nome da empresa fica fora do site de propósito (regra do briefing). Para mostrar, troque o campo empresa.
-empresa: { pt: "Instituto de ciência e tecnologia em Manaus", en: "Science and technology institute in Manaus" }
+empresa: { pt: "SIDIA Instituto de Ciência e Tecnologia", en: "SIDIA Institute of Science and Technology" }
 cargo: { pt: "QA Engineer III, líder de QA", en: "QA Engineer III, QA lead" }
 inicio: "06/2024"
 bullets:

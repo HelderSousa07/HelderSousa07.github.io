@@ -28,11 +28,21 @@ test('rota inexistente mostra a 404 com link para a home', async ({ page }) => {
   await expect(page.getByRole('main').getByRole('link', { name: /início/i })).toHaveAttribute('href', '/');
 });
 
-// Regra do briefing: nada da empresa atual no site (nem no texto, nem nos metadados).
-test('nenhuma página cita o nome da empresa atual', async ({ request }) => {
-  for (const rota of [...ROTAS, '/rss.xml', '/llms.txt']) {
+// O nome da empresa atual pode aparecer só na Experiência; projetos, conteúdos e metadados ficam sem ele.
+test('empresa atual só aparece na seção Experiência', async ({ page, request }) => {
+  for (const rota of ROTAS) {
+    await page.goto(rota);
+    const fora = await page.evaluate(() => {
+      document.querySelector('#experiencia, #experience')?.remove();
+      return document.documentElement.outerHTML.toLowerCase();
+    });
+    expect(fora, rota).not.toContain('sidia');
+  }
+  for (const rota of ['/rss.xml', '/llms.txt']) {
     expect((await (await request.get(rota)).text()).toLowerCase(), rota).not.toContain('sidia');
   }
+  await page.goto('/');
+  await expect(page.locator('#experiencia ol > li').first()).toContainText('SIDIA');
 });
 
 for (const rota of ROTAS) {

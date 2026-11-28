@@ -1,5 +1,5 @@
 ---
-empresa: { pt: "Instituto de ciência e tecnologia em Manaus", en: "Science and technology institute in Manaus" }
+empresa: { pt: "SIDIA Instituto de Ciência e Tecnologia", en: "SIDIA Institute of Science and Technology" }
 cargo: { pt: "QA Engineer II", en: "QA Engineer II" }
 inicio: "01/2022"
 fim: "06/2024"
