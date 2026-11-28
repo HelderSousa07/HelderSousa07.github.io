@@ -1,0 +1,19 @@
+/* Leiaute do currículo (Carta, Calibri), igual ao PDF original. */
+@page { size: Letter; margin: 0.7in 0.75in 0.7in; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Calibri, Carlito, sans-serif; font-size: 11pt; line-height: 1.36; color: #000; }
+h1 { margin: 0; text-align: center; color: #1f4e79; font-size: 18pt; font-weight: 700; letter-spacing: 0.01em; }
+.contato { margin: 2pt 0 0; text-align: center; color: #767676; font-size: 10pt; line-height: 1.35; }
+.contato a { color: inherit; text-decoration: none; }
+h2 { margin: 14pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.75pt solid #1f4e79; color: #1f4e79; font-size: 12pt; font-weight: 700; }
+p { margin: 0; }
+.linha { display: flex; justify-content: space-between; gap: 12pt; margin-top: 4pt; }
+.linha .data { color: #767676; font-style: italic; white-space: nowrap; }
+.sub { color: #767676; }
+ul { margin: 2pt 0 0; padding-left: 0.32in; }
+li { margin: 0 0 2pt; padding-left: 0.02in; }
+li::marker { content: '• '; }
+.habilidade { margin-bottom: 4pt; }
+/* paginação: título e cargo nunca ficam sozinhos no pé da página, bullet não se parte */
+h2, .linha { break-after: avoid; }
+li { break-inside: avoid; }

@@ -48,7 +48,7 @@ No GitHub, a origem do Pages precisa estar em "GitHub Actions" (Settings → Pag
 | Artigos, guias, prompts e Reels | `src/content/conteudo/*.md` |
 | Experiência | `src/content/experiencia/*.md` |
 | Foto | `src/assets/foto-helder.jpg` (retrato 4:5) |
-| CVs | `public/cv/helder-sousa-cv-pt.pdf` e `-en.pdf` |
+| CVs | edite `cv/pt.html` e `cv/en.html` e rode `node scripts/gerar-cv.mjs`, que gera os PDFs em `public/cv/` |
 | Imagem de prévia dos links | `public/og.png`, gerada por `scripts/gerar-og.mjs` |
 
 Um conteúdo novo é só um arquivo `.md` em `src/content/conteudo/` com os campos `tipo`, `titulo`, `resumo`, `temas` e `data`. Um Reel também precisa de `instagram`, `capa` e `duracao`, senão o build falha de propósito.
