@@ -94,11 +94,9 @@ Para usar um domínio como `helder.dev`:
 
 Tudo que aparece como `PENDENTE` no site, ou está marcado com `rascunho: true`, está esperando o texto ou arquivo real.
 
-- **Sobre mim:** o parágrafo pessoal, em `src/components/Sobre.astro`.
-- **LinkedIn:** a URL, em `src/data/contato.ts` (enquanto estiver vazia, aparece como PENDENTE). O e-mail é opcional: vazio, ele não aparece.
-- **CVs:** os dois PDFs em `public/cv/` são de exemplo.
-- **Experiência:** datas, empresas e bullets em `src/content/experiencia/`. Decida se o nome da empresa atual aparece. Hoje não aparece.
-- **Projetos:** os textos dos 3 projetos, em PT e EN, além dos links de repositório, vídeo e LinkedIn de cada um.
+- **CVs:** os dois PDFs em `public/cv/` ainda são de exemplo.
+- **Empresa atual:** a Experiência mostra "Instituto de ciência e tecnologia em Manaus", sem o nome. Um teste falha se o nome aparecer em alguma página. Para mostrar o nome, troque o campo `empresa` em `src/content/experiencia/` e ajuste esse teste.
+- **Projetos:** o restante dos textos dos 3 projetos (no agente, a parte "O que fiz" já está preenchida), em PT e EN, além dos links de repositório, vídeo e LinkedIn de cada um.
 - **Conteúdos de exemplo:**
   - o prompt e o guia precisam do texto real;
   - o Reel precisa da URL do post, da capa real (em `src/content/conteudo/capas/`) e da duração.

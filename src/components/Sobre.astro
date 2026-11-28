@@ -3,20 +3,21 @@ import type { Lang } from '../i18n/ui';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-// PENDENTE: o Helder escreve o texto final do Sobre (PT e EN).
 const tx = {
   pt: {
     id: 'sobre', titulo: 'Sobre mim',
     paragrafos: [
-      'Sou Helder Sousa, QA Lead em Manaus (AM). Lidero um time de QA e estou fazendo, em público, a transição para QA especialista em IA.',
-      'Trabalho nas duas pontas: testo sistemas de IA (LLMs, RAG e agentes) e uso IA para testar software melhor e mais rápido. PENDENTE: um parágrafo seu, na sua voz.',
+      'Sou Helder Sousa, Quality Engineer em Manaus (AM), com mais de 4 anos em QA. Lidero um time de 6 pessoas, entre analistas e estagiários, sem largar a automação.',
+      'Trabalho nas duas pontas da IA. Uso IA para gerar casos e código de teste, sempre revisando o que ela entrega, e testo sistemas de IA: chatbots com RAG, agentes e modelos de visão e linguagem.',
+      'Antes do QA fui desenvolvedor Android, o que ajuda muito na conversa com o time de desenvolvimento. Hoje faço pós-graduação em Teste e Qualidade de Software e compartilho aqui o que aprendo no caminho para QA especialista em IA.',
     ],
   },
   en: {
     id: 'about', titulo: 'About me',
     paragrafos: [
-      'I’m Helder Sousa, a QA Lead in Manaus, Brazil. I lead a QA team and I’m making, in public, the move to AI QA specialist.',
-      'I work on both ends: I test AI systems (LLMs, RAG and agents) and I use AI to test software better and faster. PENDING: a paragraph in your own voice.',
+      'I’m Helder Sousa, a Quality Engineer in Manaus, Brazil, with 4+ years in QA. I lead a team of six analysts and interns while staying hands-on with test automation.',
+      'I work on both ends of AI. I use AI to generate test cases and test code, always reviewing what it produces, and I test AI systems: RAG chatbots, agents and vision-language models.',
+      'Before QA I was an Android developer, which makes working with developers much easier. I’m now doing a postgraduate specialization in Software Testing and Quality, and I share here what I learn on the way to becoming an AI QA specialist.',
     ],
   },
 }[lang];

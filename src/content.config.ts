@@ -47,7 +47,7 @@ const textoPtEn = z.object({ pt: z.string(), en: z.string() });
 const experiencia = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/experiencia' }),
   schema: z.object({
-    empresa: z.string(),
+    empresa: z.union([z.string(), textoPtEn]),
     cargo: textoPtEn,
     inicio: z.string(),
     fim: z.string().optional(),

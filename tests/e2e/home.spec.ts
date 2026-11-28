@@ -21,8 +21,11 @@ test('link Sobre do cabeçalho leva à seção na home, nas duas línguas', asyn
 test('experiência é uma lista ordenada, mais recente primeiro, com bullets na língua certa', async ({ page }) => {
   await page.goto('/');
   const itens = page.locator('#experiencia ol > li');
-  await expect(itens).toHaveCount(2);
-  await expect(itens.first()).toContainText('QA Lead');
+  await expect(itens).toHaveCount(5);
+  await expect(itens.first()).toContainText('QA Engineer III');
+  await expect(itens.last()).toContainText('08/2018');
+  // vírgula dentro do texto não pode partir o bullet em dois
+  await expect(itens.nth(2).locator('ul li')).toHaveCount(1);
   await expect(itens.first()).toContainText('3–4 dias para 1 dia');
   await page.goto('/en/');
   await expect(page.locator('#experience ol > li').first()).toContainText('3–4 days to 1 day');

@@ -9,7 +9,7 @@ metricas:
     legenda: antes, 3 a 4 dias
   - valor: ~2×
     legenda: cobertura
-stack: [Python, LLM, RAG, Playwright]
+stack: [Python, LLM, RAG, banco vetorial, Jira, Zephyr]
 links: {}
 ordem: 1
 rascunho: true
@@ -22,7 +22,10 @@ tomava de 3 a 4 dias do time, e a cobertura dependia de quem escrevia.
 
 ## O que fiz no trabalho e resultado
 
-PENDENTE: o que o agente faz, sem nomes de projeto, telas ou dados da empresa.
+O agente lê os requisitos de cada tarefa no Jira e cruza com a documentação da wiki
+dos projetos, guardada em um banco vetorial (RAG). Com esse contexto, ele gera casos de
+teste que o time revisa e registra no Zephyr.
+
 Resultado: de 3–4 dias para 1 dia, com quase o dobro de cobertura.
 
 ## Versão pública e repositório

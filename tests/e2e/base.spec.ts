@@ -28,6 +28,13 @@ test('rota inexistente mostra a 404 com link para a home', async ({ page }) => {
   await expect(page.getByRole('main').getByRole('link', { name: /início/i })).toHaveAttribute('href', '/');
 });
 
+// Regra do briefing: nada da empresa atual no site (nem no texto, nem nos metadados).
+test('nenhuma página cita o nome da empresa atual', async ({ request }) => {
+  for (const rota of [...ROTAS, '/rss.xml', '/llms.txt']) {
+    expect((await (await request.get(rota)).text()).toLowerCase(), rota).not.toContain('sidia');
+  }
+});
+
 for (const rota of ROTAS) {
   test(`sem overflow a 360px: ${rota}`, async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });

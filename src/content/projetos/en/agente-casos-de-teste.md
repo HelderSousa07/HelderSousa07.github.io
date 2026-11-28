@@ -9,7 +9,7 @@ metricas:
     legenda: down from 3 to 4 days
   - valor: ~2×
     legenda: coverage
-stack: [Python, LLM, RAG, Playwright]
+stack: [Python, LLM, RAG, vector database, Jira, Zephyr]
 links: {}
 ordem: 1
 rascunho: true
@@ -21,7 +21,10 @@ PENDING: the pain in two or three sentences.
 
 ## What I did and the result
 
-PENDING: what the agent does, with no internal project names, screens or data.
+The agent reads each task's requirements in Jira and combines them with the projects'
+wiki documentation, stored in a vector database (RAG). With that context it generates test
+cases that the team reviews and records in Zephyr.
+
 Result: from 3–4 days down to 1 day, with almost twice the coverage.
 
 ## Public version and repo

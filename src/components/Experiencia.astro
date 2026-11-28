@@ -17,8 +17,8 @@ const tx = {
       <li>
         <p class="periodo mono">{data.inicio} — {data.fim ?? tx.atual}</p>
         <div>
-          <h3>{data.cargo[lang]} <span class="empresa">· {data.empresa}</span></h3>
-          <ul>{data.bullets[lang].map((b) => <li>{b}</li>)}</ul>
+          <h3>{data.cargo[lang]} <span class="empresa">· {typeof data.empresa === 'string' ? data.empresa : data.empresa[lang]}</span></h3>
+          {data.bullets[lang].length > 0 && <ul>{data.bullets[lang].map((b) => <li>{b}</li>)}</ul>}
         </div>
       </li>
     ))}
