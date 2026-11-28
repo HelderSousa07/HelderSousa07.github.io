@@ -94,7 +94,6 @@ Para usar um domínio como `helder.dev`:
 
 Tudo que aparece como `PENDENTE` no site, ou está marcado com `rascunho: true`, está esperando o texto ou arquivo real.
 
-- **CVs:** os dois PDFs em `public/cv/` ainda são de exemplo.
 - **Empresa atual:** o nome aparece só na Experiência. Projetos e conteúdos não podem citar nomes internos, dados ou telas, e um teste falha se o nome da empresa sair da Experiência.
 - **Projetos:** o restante dos textos dos 3 projetos (no agente, a parte "O que fiz" já está preenchida), em PT e EN, além dos links de repositório, vídeo e LinkedIn de cada um.
 - **Conteúdos de exemplo:**
