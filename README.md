@@ -77,6 +77,8 @@ node scripts/gerar-og.mjs
 - **O Reel é publicado como capa e link, sem embed do Instagram.** O embed pesa e rastreia o visitante, e a capa leve mantém o Lighthouse alto.
 - **As fontes ficam no próprio site.** A Fonts API do Astro baixa as fontes no build, então nenhuma requisição vai para o Google.
 - **Os testes vêm antes do deploy.** O site só vai ao ar se os testes E2E e de acessibilidade passarem.
+- **Tema escuro automático.** Segue a preferência do sistema (`prefers-color-scheme`), sem botão. A paleta escura fica em `src/styles/tokens.css`, e os testes rodam o axe nas duas paletas.
+- **Rascunhos (`rascunho: true`) aparecem no site, mas ficam fora do RSS, do sitemap e do `llms.txt`.** As páginas também levam `noindex`, para o Google não indexar.
 - **Ajustei dois tons de cor para passar no contraste AA.** `--cinza-3` foi de #7B8079 para #696D67, e `--ambar` de #94701F para #85651C.
 
 ## Domínio próprio (opcional, ainda não feito)

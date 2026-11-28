@@ -41,4 +41,14 @@ for (const rota of ROTAS) {
     const r = await new AxeBuilder({ page }).analyze();
     expect(r.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
+
+  test(`tema escuro do sistema, com contraste AA (axe): ${rota}`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto(rota);
+    const fundo = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    const [r, g, b] = fundo.match(/\d+/g)!.map(Number);
+    expect(r + g + b, `fundo ${fundo}`).toBeLessThan(150);
+    const axe = await new AxeBuilder({ page }).analyze();
+    expect(axe.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
+  });
 }

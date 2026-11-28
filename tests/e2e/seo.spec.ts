@@ -6,7 +6,7 @@ const COM_PAR = ['/', '/en/', '/projetos/', '/en/projects/', '/conteudo/', '/en/
 test('cada rota tem title, description e og únicos', async ({ page }) => {
   const titulos = new Set<string>();
   const descricoes = new Set<string>();
-  for (const rota of ROTAS.filter((r) => r !== '/404')) {
+  for (const rota of ROTAS.filter((r) => r !== '/404/')) {
     await page.goto(rota);
     const titulo = await page.title();
     const descricao = await page.locator('meta[name="description"]').getAttribute('content');

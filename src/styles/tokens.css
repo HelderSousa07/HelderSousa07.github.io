@@ -12,7 +12,26 @@
   --ambar-fundo: #f1eee4;
   --spec-fundo: #f2f3ee;
 
+  color-scheme: light dark;
+
   --raio: 10px;
   --largura: 1120px;
   --margem: clamp(20px, 5vw, 40px);
+}
+
+/* Tema escuro: segue a preferência do sistema. Mesmos papéis, tons de verde-acinzentado (sem preto puro nem neon). */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --papel: #141715;
+    --tinta: #e6e8e3;
+    --floresta: #8fc3a6;
+    --musgo: #233129;
+    --musgo-2: #1b211d;
+    --cinza-2: #b3b8b1;
+    --cinza-3: #8d928b;
+    --linha: #2b302c;
+    --ambar: #d2b06a;
+    --ambar-fundo: #2b261a;
+    --spec-fundo: #1c201d;
+  }
 }
