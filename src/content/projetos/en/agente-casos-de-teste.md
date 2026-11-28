@@ -4,10 +4,10 @@ resumo: An AI agent that reads the sprint's user stories, checks the product doc
 status: publicado
 categoria: caso-real
 metricas:
-  - valor: 1 day
-    legenda: down from 3 to 4 days
-  - valor: ~2×
-    legenda: coverage
+  - valor: 88–96%
+    legenda: expected facts, up from 37%
+  - valor: 95–100%
+    legenda: sources cited, up from 0%
 stack: [Python, LLM, RAG, Qdrant, fastembed, Jira, Zephyr]
 links:
   repo: https://github.com/HelderSousa07/ai-test-case-study
@@ -26,17 +26,20 @@ like a real rule.
 
 ## What I did and the result
 
-The agent reads each task's requirements in Jira and combines them with the projects'
-wiki documentation, stored in a vector database (RAG). With that context it generates test
-cases that the team reviews and records in Zephyr.
-
-Result: from 3–4 days down to 1 day, with almost twice the coverage.
+This study came from a real problem at work. Over three versions I built a tool that
+fetches the task from Jira, checks the product wiki and sends the reviewed cases straight
+to Zephyr. Writing the scenarios went from 3–4 days down to 1 day, with almost twice the
+coverage. How I got there, and what each version taught me, is in the article
+[How I cut test case writing from 3 days to 1](/conteudo/como-construi-o-agente-de-casos-de-teste/)
+(in Portuguese).
 
 ## Public version and repo
 
-The work code cannot leave work, so I rebuilt the idea from scratch with a fictional
-store, ShopDemo, and an 8-page wiki. Anyone can run it and adapt it to their own team,
-with no API key.
+The GitHub repo is not the tool from work. It is a study based on this case, at a much
+smaller scope, built to show the idea that solved the problem: giving the model the product
+context. The work code cannot leave work, so I rebuilt only that part from scratch, with a
+fictional store, ShopDemo, and an 8-page wiki. The platform, the login and the Zephyr
+integration are left out. Anyone can run it and adapt it to their own team, with no API key.
 
 Same story, same model, same criterion: *"only one coupon can be applied per order"*.
 

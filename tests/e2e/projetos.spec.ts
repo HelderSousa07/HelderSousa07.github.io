@@ -7,9 +7,9 @@ test('home: publicado em destaque com métricas, em construção na coluna estre
   const destaque = secao.locator('.destaque');
   await expect(destaque).toContainText('✓ publicado');
   await expect(destaque.locator('.metrica')).toHaveCount(2);
-  await expect(destaque).toContainText('1 dia');
-  await expect(destaque).toContainText('antes, 3 a 4 dias');
-  await expect(destaque).toContainText('~2×');
+  await expect(destaque).toContainText('88–96%');
+  await expect(destaque).toContainText('fatos esperados, antes 37%');
+  await expect(destaque).toContainText('95–100%');
   await expect(secao.locator('.construcao li')).toHaveCount(2);
   await expect(secao.locator('.construcao')).toContainText('◷ em construção');
 });

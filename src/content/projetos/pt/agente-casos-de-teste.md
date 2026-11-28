@@ -4,10 +4,10 @@ resumo: Um agente de IA que lê as histórias da sprint, consulta a documentaç�
 status: publicado
 categoria: caso-real
 metricas:
-  - valor: 1 dia
-    legenda: antes, 3 a 4 dias
-  - valor: ~2×
-    legenda: cobertura
+  - valor: 88–96%
+    legenda: fatos esperados, antes 37%
+  - valor: 95–100%
+    legenda: fontes citadas, antes 0%
 stack: [Python, LLM, RAG, Qdrant, fastembed, Jira, Zephyr]
 links:
   repo: https://github.com/HelderSousa07/ai-test-case-study
@@ -26,16 +26,19 @@ igual a uma regra real.
 
 ## O que fiz no trabalho e resultado
 
-O agente lê os requisitos de cada tarefa no Jira e cruza com a documentação da wiki
-dos projetos, guardada em um banco vetorial (RAG). Com esse contexto, ele gera casos de
-teste que o time revisa e registra no Zephyr.
-
-Resultado: de 3–4 dias para 1 dia, com quase o dobro de cobertura.
+Este estudo nasceu de um problema real no trabalho. Construí, em três versões, uma
+ferramenta que busca a tarefa no Jira, consulta a wiki do produto e envia os casos
+revisados direto ao Zephyr. A escrita dos cenários caiu de 3–4 dias para 1 dia, com quase
+o dobro de cobertura. Conto como cheguei nela, e o que cada versão ensinou, no artigo
+[Como tirei a escrita de casos de teste de 3 dias para 1](/conteudo/como-construi-o-agente-de-casos-de-teste/).
 
 ## Versão pública e repositório
 
-O código do trabalho não pode sair de lá, então recriei a ideia do zero com uma loja
-fictícia, a ShopDemo, e uma wiki de 8 páginas. Qualquer pessoa pode rodar e adaptar
+O repositório no GitHub não é a ferramenta do trabalho. É um estudo baseado nesse caso,
+num escopo bem menor, feito para mostrar a ideia que resolveu o problema: dar ao modelo
+o contexto do produto. O código do trabalho não pode sair de lá, então recriei só essa
+parte do zero, com uma loja fictícia, a ShopDemo, e uma wiki de 8 páginas. A plataforma, o
+login e a integração com o Zephyr ficaram de fora. Qualquer pessoa pode rodar e adaptar
 para o próprio time, sem chave de API.
 
 Mesma história, mesmo modelo, mesmo critério: *"só um cupom pode ser aplicado por pedido"*.

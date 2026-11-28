@@ -33,7 +33,7 @@ test('URL já filtrada abre filtrada; valor inválido cai em Todos', async ({ pa
 });
 
 test('filtro sem resultado mostra mensagem', async ({ page }) => {
-  await page.goto('/conteudo/?tipo=artigo');
+  await page.goto('/conteudo/?tipo=reel&tema=rag');
   await expect(linhasVisiveis(page)).toHaveCount(0);
   await expect(page.getByText('Nada por aqui ainda.')).toBeVisible();
 });

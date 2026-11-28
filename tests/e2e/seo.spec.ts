@@ -35,7 +35,7 @@ test('páginas com par têm hreflang pt-BR, en e x-default', async ({ page }) =>
 
 // Rascunhos não podem sair em feed, sitemap ou llms.txt; o projeto publicado precisa sair.
 const RASCUNHOS = ['/conteudo/prompt-cenarios-de-teste/', '/conteudo/guia-golden-dataset/', '/conteudo/reel-llm-as-judge/'];
-const PUBLICADOS = ['/projetos/agente-casos-de-teste/', '/en/projects/agente-casos-de-teste/'];
+const PUBLICADOS = ['/projetos/agente-casos-de-teste/', '/en/projects/agente-casos-de-teste/', '/conteudo/como-construi-o-agente-de-casos-de-teste/'];
 
 test('/rss.xml é um feed válido, sem rascunhos', async ({ page, request }) => {
   const r = await request.get('/rss.xml');
