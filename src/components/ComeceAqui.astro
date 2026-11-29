@@ -1,0 +1,74 @@
+---
+import { Image } from 'astro:assets';
+import foto from '../assets/foto-helder.jpg';
+import { conteudoPorLang, soEmPt } from '../lib/conteudo';
+import { ancoras, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+// o caminho para um QA que quer levar IA para o time, nesta ordem
+const SLUGS = ['como-construi-o-agente-de-casos-de-teste', 'prompt-cenarios-de-teste', 'guia-golden-dataset'];
+const todos = await conteudoPorLang(lang);
+const passos = SLUGS.map((slug) => {
+  const item = todos.find((i) => i.slug === slug);
+  if (!item) throw new Error(`Comece aqui: o conteúdo "${slug}" não existe em src/content/conteudo`);
+  return item;
+});
+const tx = {
+  pt: {
+    titulo: 'Comece aqui', assin: 'Escrito por Helder Sousa', breve: 'em breve',
+    intro: 'Se você é QA e quer levar IA para o seu time, esta é a ordem que eu seguiria. Tudo com números e código, para aplicar na segunda-feira.',
+    tipo: { artigo: 'artigo', guia: 'guia', prompt: 'prompt', reel: 'reel' },
+  },
+  en: {
+    titulo: 'Start here', assin: 'Written by Helder Sousa', breve: 'coming soon',
+    intro: 'If you are a QA and want to bring AI to your team, this is the order I would follow. All with numbers and code, ready to apply on Monday.',
+    tipo: { artigo: 'article', guia: 'guide', prompt: 'prompt', reel: 'reel' },
+  },
+}[lang];
+---
+<section class="secao" id={ancoras[lang].comece}>
+  <div class="container trilha">
+    <div class="intro">
+      <h2 class="titulo">{tx.titulo}</h2>
+      <p>{tx.intro}</p>
+      <p class="assin"><Image src={foto} width={104} height={104} alt="" />{tx.assin}</p>
+    </div>
+    <ol class="caminho">
+      {passos.map((i) => (
+        <li>
+          <div>
+            <span class="tipo mono">{tx.tipo[i.data.tipo]} · {i.data.rascunho ? tx.breve : (i.data.leitura ?? i.data.duracao)}</span>
+            {/* rascunho fica sem link: a home não leva a página noindex */}
+            {i.data.rascunho
+              ? <span class="nome" lang={soEmPt(lang, i) ? 'pt-BR' : undefined}>{i.data.titulo}</span>
+              : <a class="nome" href={i.href} hreflang={soEmPt(lang, i) ? 'pt-BR' : undefined} lang={soEmPt(lang, i) ? 'pt-BR' : undefined}>{i.data.titulo}</a>}
+            <p lang={soEmPt(lang, i) ? 'pt-BR' : undefined}>{i.data.resumo}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .trilha { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; }
+  .intro p { color: var(--cinza); max-width: 40ch; margin: 18px 0 0; }
+  .intro .assin { display: flex; gap: 14px; align-items: center; margin-top: 28px; font-size: 15px; }
+  .assin :global(img) { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; object-position: 50% 14%; }
+  /* um caminho de verdade, por isso numerado */
+  .caminho { list-style: none; padding: 0; margin: 0; counter-reset: passo; }
+  .caminho li { counter-increment: passo; display: grid; grid-template-columns: 64px 1fr; gap: 20px; padding: 26px 0; border-top: 1px solid var(--linha); }
+  .caminho li:last-child { border-bottom: 1px solid var(--linha); }
+  .caminho li::before { content: counter(passo); font-weight: 700; font-size: 40px; line-height: .9; letter-spacing: -0.04em; }
+  .tipo { font-size: 13px; color: var(--cinza-2); }
+  .nome { display: block; margin-top: 4px; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; text-decoration: none; }
+  a.nome:hover { text-decoration: underline; }
+  span.nome { color: var(--cinza); }
+  .caminho p { margin: 6px 0 0; color: var(--cinza); font-size: 16px; }
+  @media (max-width: 900px) {
+    .trilha { grid-template-columns: 1fr; gap: 28px; }
+    .caminho li { grid-template-columns: 44px 1fr; gap: 14px; }
+    .caminho li::before { font-size: 32px; }
+  }
+</style>

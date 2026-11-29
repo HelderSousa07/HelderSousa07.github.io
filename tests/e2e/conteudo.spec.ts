@@ -77,11 +77,33 @@ test('/en/content avisa que o conteúdo é em português e linka para as página
   await expect(page.locator('.lista a[href="/conteudo/prompt-cenarios-de-teste/"]')).toHaveCount(1);
 });
 
-test('home mostra os 3 últimos conteúdos, sem filtros', async ({ page }) => {
+test('Comece aqui: 3 passos na ordem; o primeiro é o artigo do agente', async ({ page }) => {
   await page.goto('/');
-  const secao = page.locator('section.ultimos');
-  await expect(secao.locator('.lista li')).toHaveCount(3);
-  await expect(secao.getByRole('button', { name: 'Todos' })).toHaveCount(0);
+  const passos = page.locator('#comece ol > li');
+  await expect(passos).toHaveCount(3);
+  await expect(passos.nth(0).getByRole('link')).toHaveAttribute('href', '/conteudo/como-construi-o-agente-de-casos-de-teste/');
+  await expect(passos.nth(0)).toContainText('6 min');
+  await expect(passos.nth(1)).toContainText('cenários');
+  await expect(passos.nth(2)).toContainText('golden dataset');
   await page.goto('/en/');
-  await expect(page.locator('section.ultimos')).toContainText('Content in Portuguese');
+  await expect(page.locator('#start ol > li').first().getByRole('link')).toHaveAttribute('href', '/en/content/como-construi-o-agente-de-casos-de-teste/');
+});
+
+test('Conteúdo: só publicados, mais novo primeiro, com data', async ({ page }) => {
+  await page.goto('/');
+  const itens = page.locator('#conteudo li');
+  expect(await itens.count()).toBeGreaterThan(0);
+  const datas = await itens.locator('time').evaluateAll((ts) => ts.map((t) => t.getAttribute('datetime')!));
+  expect([...datas].sort().reverse()).toEqual(datas);
+  await expect(page.locator('#conteudo').getByRole('button', { name: 'Todos' })).toHaveCount(0);
+});
+
+test('home não linka rascunho', async ({ page, request }) => {
+  for (const home of ['/', '/en/']) {
+    await page.goto(home);
+    const hrefs = await page.locator('main a[href^="/"]').evaluateAll((as) => as.map((a) => a.getAttribute('href')!));
+    for (const href of new Set(hrefs.map((h) => h.split('#')[0]).filter((h) => h && !h.endsWith('.pdf')))) {
+      expect(await (await request.get(href)).text(), href).not.toContain('noindex');
+    }
+  }
 });

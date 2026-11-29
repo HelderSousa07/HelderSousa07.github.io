@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('home tem as seções na ordem do briefing', async ({ page }) => {
   await page.goto('/');
-  const sels = ['.estudio', '#prova', '#casos', '#contato'];
+  const sels = ['.estudio', '#prova', '#casos', '#comece', '.citacao', '#conteudo', '#contato'];
   const ys: number[] = [];
   for (const s of sels) ys.push((await page.locator(s).boundingBox())!.y);
   expect([...ys].sort((a, b) => a - b)).toEqual(ys);

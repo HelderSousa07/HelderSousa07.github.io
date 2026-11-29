@@ -1,0 +1,23 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tx = {
+  pt: { frase: '“A IA rascunha, o QA decide.”', apoio: 'O que levo de cada caso para qualquer time.' },
+  en: { frase: '“AI drafts, QA decides.”', apoio: 'What I take from every case to any team.' },
+}[lang];
+---
+<section class="secao">
+  <figure class="container citacao">
+    <blockquote><p>{tx.frase}</p></blockquote>
+    <figcaption>{tx.apoio}</figcaption>
+  </figure>
+</section>
+
+<style>
+  .citacao { margin-block: 0; }
+  blockquote { margin: 0; }
+  blockquote p { margin: 0; font-weight: 600; font-size: clamp(28px, 3.1vw, 40px); line-height: 1.1; letter-spacing: -0.035em; max-width: 24ch; }
+  figcaption { margin-top: 14px; color: var(--cinza); }
+</style>

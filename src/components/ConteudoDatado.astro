@@ -1,0 +1,48 @@
+---
+import { conteudoPorLang, soEmPt } from '../lib/conteudo';
+import { ancoras, rota, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const itens = (await conteudoPorLang(lang)).filter((i) => !i.data.rascunho);
+const tx = {
+  pt: { titulo: 'Conteúdo', apoio: 'Tudo o que publiquei, do mais novo para o mais antigo.', todos: 'Ver tudo com filtros', tipo: { artigo: 'artigo', guia: 'guia', prompt: 'prompt', reel: 'reel' } },
+  en: { titulo: 'Content', apoio: 'Everything I have published, newest first.', todos: 'See all, with filters', tipo: { artigo: 'article', guia: 'guide', prompt: 'prompt', reel: 'reel' } },
+}[lang];
+// "28 nov 2026" (o formato do Intl em pt-BR, "28 de nov. de 2026", quebra a coluna)
+const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
+const quando = (d: Date) => lang === 'pt'
+  ? `${d.getUTCDate()} ${MESES[d.getUTCMonth()]} ${d.getUTCFullYear()}`
+  : d.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+<section class="secao" id={ancoras[lang].conteudo}>
+  <div class="container">
+    <div class="cab"><h2 class="titulo">{tx.titulo}</h2><p>{tx.apoio}</p></div>
+    {itens.some((i) => soEmPt(lang, i)) && <p class="aviso mono">Content in Portuguese</p>}
+    <ul class="escritos">
+      {itens.map((i) => (
+        <li>
+          <time class="mono" datetime={i.data.data.toISOString().slice(0, 10)}>{quando(i.data.data)}</time>
+          <a href={i.href} hreflang={soEmPt(lang, i) ? 'pt-BR' : undefined} lang={soEmPt(lang, i) ? 'pt-BR' : undefined}>{i.data.titulo}</a>
+          <span class="tipo mono">{tx.tipo[i.data.tipo]}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="todos"><a href={rota(lang, 'conteudo')}>{tx.todos}</a></p>
+  </div>
+</section>
+
+<style>
+  .aviso { font-size: 13px; margin: 0 0 16px; }
+  .escritos { list-style: none; padding: 0; margin: 0; border-bottom: 1px solid var(--linha); }
+  .escritos li { display: grid; grid-template-columns: 140px 1fr 120px; gap: 32px; padding: 14px 0; border-top: 1px solid var(--linha); align-items: baseline; }
+  time, .tipo { font-size: 13px; color: var(--cinza-2); }
+  .tipo { text-align: right; }
+  .escritos a { font-weight: 500; text-decoration: none; }
+  .escritos a:hover { text-decoration: underline; }
+  .todos { margin: 24px 0 0; font-weight: 500; }
+  @media (max-width: 900px) {
+    .escritos li { grid-template-columns: 1fr; gap: 2px; }
+    .tipo { text-align: left; }
+  }
+</style>
