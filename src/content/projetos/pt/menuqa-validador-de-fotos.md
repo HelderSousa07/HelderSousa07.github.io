@@ -14,6 +14,8 @@ metricas:
   - valor: 98,8%
     legenda: precision ao reprovar, na v6
 stack: [Python, FastAPI, Ollama, qwen2.5vl:7b, Food-101]
+links:
+  repo: https://github.com/HelderSousa07/menu-photo-vlm-qa
 ordem: 2
 ---
 
@@ -38,7 +40,7 @@ Esse é o achado: o próprio teste barrou o modelo.
 
 ## Versão pública e repositório
 
-PENDENTE: link do repositório.
+O código do validador e do harness está no GitHub: [menu-photo-vlm-qa](https://github.com/HelderSousa07/menu-photo-vlm-qa).
 
 As imagens vêm do Food-101 (uso em pesquisa) e não são redistribuídas: os scripts baixam as
 fotos.

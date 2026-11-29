@@ -14,6 +14,8 @@ metricas:
   - valor: 98.8%
     legenda: precision when rejecting, in v6
 stack: [Python, FastAPI, Ollama, qwen2.5vl:7b, Food-101]
+links:
+  repo: https://github.com/HelderSousa07/menu-photo-vlm-qa
 ordem: 2
 ---
 
@@ -38,7 +40,7 @@ That is the finding: the test itself stopped the model.
 
 ## Public version and repo
 
-PENDING: repository link.
+The validator and harness code is on GitHub: [menu-photo-vlm-qa](https://github.com/HelderSousa07/menu-photo-vlm-qa).
 
 The images come from Food-101 (research use) and are not redistributed: the scripts
 download them.
