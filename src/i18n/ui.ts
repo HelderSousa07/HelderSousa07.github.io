@@ -3,7 +3,11 @@ export type Pagina = 'home' | 'projetos' | 'conteudo' | 'estudos';
 
 export const ui = {
   pt: {
-    'nav.sobre': 'Sobre',
+    'nav.prova': 'A prova',
+    'nav.casos': 'Casos',
+    'nav.comece': 'Comece aqui',
+    'nav.estudos': 'Estudos',
+    'nav.cv': 'Baixar CV',
     'nav.projetos': 'Projetos',
     'nav.conteudo': 'Conteúdo',
     'nav.idioma': 'Idioma',
@@ -12,7 +16,11 @@ export const ui = {
     'site.descricao': 'QA Lead em Manaus testando IA e usando IA para testar software.',
   },
   en: {
-    'nav.sobre': 'About',
+    'nav.prova': 'Proof',
+    'nav.casos': 'Cases',
+    'nav.comece': 'Start here',
+    'nav.estudos': 'Studies',
+    'nav.cv': 'Download CV',
     'nav.projetos': 'Projects',
     'nav.conteudo': 'Content',
     'nav.idioma': 'Language',
@@ -32,6 +40,12 @@ const caminhos: Record<Lang, Record<Pagina, string>> = {
   pt: { home: '/', projetos: '/projetos/', conteudo: '/conteudo/', estudos: '/estudos/' },
   en: { home: '/en/', projetos: '/en/projects/', conteudo: '/en/content/', estudos: '/en/studies/' },
 };
+
+/** Âncoras das seções da home, por língua. */
+export const ancoras = {
+  pt: { prova: 'prova', casos: 'casos', comece: 'comece', conteudo: 'conteudo', estudos: 'estudos', contato: 'contato' },
+  en: { prova: 'proof', casos: 'cases', comece: 'start', conteudo: 'content', estudos: 'studies', contato: 'contact' },
+} as const;
 
 export function rota(lang: Lang, pagina: Pagina, slug?: string): string {
   const base = caminhos[lang][pagina];

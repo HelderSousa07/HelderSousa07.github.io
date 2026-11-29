@@ -8,16 +8,6 @@ test('home tem as seções na ordem do briefing', async ({ page }) => {
   expect([...ys].sort((a, b) => a - b)).toEqual(ys);
 });
 
-test('link Sobre do cabeçalho leva à seção na home, nas duas línguas', async ({ page }) => {
-  await page.goto('/projetos/');
-  await page.getByRole('banner').getByRole('link', { name: 'Sobre' }).click();
-  await expect(page).toHaveURL(/\/#sobre$/);
-  await page.goto('/en/projects/');
-  await page.getByRole('banner').getByRole('link', { name: 'About' }).click();
-  await expect(page).toHaveURL(/\/en\/#about$/);
-  await expect(page.locator('#about')).toBeInViewport();
-});
-
 test('experiência é uma lista ordenada, mais recente primeiro, com bullets na língua certa', async ({ page }) => {
   await page.goto('/');
   const itens = page.locator('#experiencia ol > li');

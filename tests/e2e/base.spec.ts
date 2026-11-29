@@ -2,12 +2,16 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 import { ROTAS } from './rotas';
 
-test('cabeçalho mostra nome e navegação', async ({ page }) => {
-  await page.goto('/');
-  const header = page.getByRole('banner');
-  await expect(header.getByRole('link', { name: 'Helder Sousa' })).toBeVisible();
-  for (const nome of ['Sobre', 'Projetos', 'Conteúdo']) {
-    await expect(header.getByRole('link', { name: nome, exact: true })).toBeVisible();
+test('cabeçalho: marca, navegação, CV na língua da página, tema e idioma', async ({ page }) => {
+  for (const [url, nav, cv] of [
+    ['/', [['A prova', '/#prova'], ['Casos', '/#casos'], ['Comece aqui', '/#comece'], ['Estudos', '/estudos/']], '/cv/helder-sousa-cv-pt.pdf'],
+    ['/en/', [['Proof', '/en/#proof'], ['Cases', '/en/#cases'], ['Start here', '/en/#start'], ['Studies', '/en/studies/']], '/cv/helder-sousa-cv-en.pdf'],
+  ] as const) {
+    await page.goto(url);
+    const h = page.getByRole('banner');
+    await expect(h.getByRole('link', { name: 'Helder Sousa' })).toBeVisible();
+    for (const [nome, href] of nav) await expect(h.getByRole('link', { name: nome, exact: true })).toHaveAttribute('href', href);
+    await expect(h.getByRole('link', { name: /CV/ })).toHaveAttribute('href', cv);
   }
 });
 

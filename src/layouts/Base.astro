@@ -12,9 +12,11 @@ interface Props {
   alternativa?: string;
   /** Rascunho: fora dos buscadores (noindex). */
   rascunho?: boolean;
+  /** Home: o cabeçalho fica por cima do hero escuro. */
+  sobreHero?: boolean;
 }
 
-const { lang, titulo, descricao, alternativa, rascunho = false } = Astro.props;
+const { lang, titulo, descricao, alternativa, rascunho = false, sobreHero = false } = Astro.props;
 const canonica = new URL(Astro.url.pathname, Astro.site);
 const outra: Lang = lang === 'pt' ? 'en' : 'pt';
 const hreflang = { pt: 'pt-BR', en: 'en' } as const;
@@ -52,7 +54,7 @@ const urlPt = lang === 'pt' ? canonica : alternativa && new URL(alternativa, Ast
   </head>
   <body>
     <a class="pular" href="#principal">{t(lang, 'nav.pular')}</a>
-    <Header lang={lang} alternativa={alternativa} />
+    <Header lang={lang} alternativa={alternativa} sobreHero={sobreHero} />
     <main id="principal">
       <slot />
     </main>

@@ -1,37 +1,48 @@
 ---
-import { t, rota, type Lang } from '../i18n/ui';
+import { t, rota, ancoras, type Lang } from '../i18n/ui';
+import { contato } from '../data/contato';
 import TemaBotao from './TemaBotao.astro';
 
-interface Props { lang: Lang; alternativa?: string }
-const { lang, alternativa } = Astro.props;
+interface Props { lang: Lang; alternativa?: string; sobreHero?: boolean }
+const { lang, alternativa, sobreHero = false } = Astro.props;
 const href = (l: Lang) => (l === lang ? Astro.url.pathname : (alternativa ?? rota(l, 'home')));
+const home = rota(lang, 'home');
+const a = ancoras[lang];
+const links = [
+  [t(lang, 'nav.prova'), `${home}#${a.prova}`],
+  [t(lang, 'nav.casos'), `${home}#${a.casos}`],
+  [t(lang, 'nav.comece'), `${home}#${a.comece}`],
+  [t(lang, 'nav.estudos'), rota(lang, 'estudos')],
+];
 ---
-<header class="container cabecalho">
-  <a class="nome" href={rota(lang, 'home')}>Helder Sousa<span class="ponto" aria-hidden="true">.</span></a>
-  <nav aria-label={t(lang, 'nav.principal')}>
-    <a href={`${rota(lang, 'home')}#${lang === 'pt' ? 'sobre' : 'about'}`}>{t(lang, 'nav.sobre')}</a>
-    <a href={rota(lang, 'projetos')}>{t(lang, 'nav.projetos')}</a>
-    <a href={rota(lang, 'conteudo')}>{t(lang, 'nav.conteudo')}</a>
-    <span class="idioma mono" role="group" aria-label={t(lang, 'nav.idioma')}>
-      <a href={href('pt')} hreflang="pt-BR" aria-current={lang === 'pt' ? 'true' : undefined}>pt</a>
-      <span aria-hidden="true">/</span>
-      <a href={href('en')} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>en</a>
-    </span>
-    <TemaBotao lang={lang} />
-  </nav>
+<header class:list={['cabecalho', { 'sobre-hero': sobreHero }]}>
+  <div class="container linha-topo">
+    <a class="marca" href={home}><span aria-hidden="true">HS</span><span class="sr-only">Helder Sousa</span></a>
+    <nav aria-label={t(lang, 'nav.principal')}>
+      {links.map(([nome, url]) => <a class="secao" href={url}>{nome}</a>)}
+      <a class="cv" href={lang === 'pt' ? contato.cvPt : contato.cvEn} download hreflang={lang === 'pt' ? 'pt-BR' : 'en'}>{t(lang, 'nav.cv')}</a>
+      <TemaBotao lang={lang} />
+      <span class="idioma mono" role="group" aria-label={t(lang, 'nav.idioma')}>
+        <a href={href('pt')} hreflang="pt-BR" aria-current={lang === 'pt' ? 'true' : undefined}>pt</a>
+        <span aria-hidden="true">/</span>
+        <a href={href('en')} hreflang="en" aria-current={lang === 'en' ? 'true' : undefined}>en</a>
+      </span>
+    </nav>
+  </div>
 </header>
 
 <style>
-  .cabecalho {
-    display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
-    gap: 8px 24px; padding-block: 28px;
-  }
-  .nome { font-weight: 500; font-size: 18px; text-decoration: none; letter-spacing: -0.01em; }
-  .ponto { color: var(--tinta); }
-  nav { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 22px; font-size: 15px; }
-  nav > a { color: var(--cinza); text-decoration: none; }
-  nav > a:hover { color: var(--tinta); text-decoration: underline; }
-  .idioma { color: var(--tinta); font-size: 13px; display: inline-flex; gap: 6px; }
-  .idioma a { text-decoration: none; }
+  .cabecalho { --tx: var(--tinta); --cv-fundo: var(--tinta); --cv-tx: var(--fundo); color: var(--tx); }
+  /* na home o cabeçalho fica sobre o fundo cinza da foto */
+  .sobre-hero { --tx: #f4f4f2; --cv-fundo: #fff; --cv-tx: #161617; position: absolute; inset: 0 0 auto; z-index: 3; }
+  .linha-topo { display: flex; justify-content: space-between; align-items: center; gap: 12px 24px; padding-block: 22px; }
+  .marca { font-weight: 700; font-size: 21px; letter-spacing: -0.04em; text-decoration: none; }
+  nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 22px; font-size: 15px; font-weight: 500; }
+  nav a { text-decoration: none; }
+  .secao:hover { text-decoration: underline; }
+  .cv { background: var(--cv-fundo); color: var(--cv-tx); padding: 7px 16px; border-radius: 999px; font-weight: 600; }
+  .idioma { font-size: 13px; display: inline-flex; gap: 6px; }
   .idioma a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
+  .sobre-hero :global(:focus-visible) { outline-color: #fff; }
+  @media (max-width: 900px) { .secao { display: none; } }
 </style>
