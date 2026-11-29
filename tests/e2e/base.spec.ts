@@ -81,3 +81,18 @@ test('cabeçalho fica numa linha só no desktop, em toda página', async ({ page
     expect((await page.getByRole('banner').boundingBox())!.height, rota).toBeLessThan(110);
   }
 });
+
+test('link "pular para o conteúdo" aparece por cima de tudo ao receber foco', async ({ page }) => {
+  for (const [rota, largura] of [['/', 1280], ['/', 360], ['/en/', 1280]] as const) {
+    await page.setViewportSize({ width: largura, height: 800 });
+    await page.goto(rota);
+    await page.keyboard.press('Tab');
+    const pular = page.locator('.pular');
+    await expect(pular).toBeFocused();
+    const topo = await pular.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      return document.elementFromPoint(r.x + r.width / 2, r.y + r.height / 2) === el;
+    });
+    expect(topo, `${rota} @${largura}`).toBe(true);
+  }
+});

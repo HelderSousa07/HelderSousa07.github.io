@@ -20,7 +20,7 @@ p { max-width: 68ch; }
 /* a caixa é a largura do conteúdo, então toda borda de seção tem o mesmo comprimento */
 .container { width: min(100% - 2 * var(--margem), var(--largura) - 2 * var(--margem)); margin-inline: auto; }
 .pular {
-  position: absolute; left: var(--margem); top: -60px;
+  position: absolute; z-index: 10; left: var(--margem); top: -60px;
   background: var(--tinta); color: var(--fundo); padding: 8px 14px; border-radius: 999px;
 }
 .pular:focus { top: 12px; }
