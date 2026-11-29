@@ -13,7 +13,7 @@ const tx = {
     alt: 'Helder Sousa, de óculos e moletom preto, braços cruzados',
     anos: 'quase 5 anos', anosResto: 'em qualidade',
     ok: 'cenários da sprint: 3–4 dias → 1 dia', nok: 'VLM: 90% < gate 94%, rejeitado',
-    aberto: 'aberto a', vaga: 'QA Engineer Sênior · AI QA', resultados: 'Resultados',
+    resultados: 'Resultados',
   },
   en: {
     frase: 'I test AI and use AI to test. Agents that write tests, harnesses that decide whether a model ships.',
@@ -21,7 +21,7 @@ const tx = {
     alt: 'Helder Sousa, wearing glasses and a black hoodie, arms crossed',
     anos: 'almost 5 years', anosResto: 'in quality',
     ok: 'sprint scenarios: 3–4 days → 1 day', nok: 'VLM: 90% < 94% gate, rejected',
-    aberto: 'open to', vaga: 'Senior QA Engineer · AI QA', resultados: 'Results',
+    resultados: 'Results',
   },
 }[lang];
 ---
@@ -44,7 +44,6 @@ const tx = {
       <li><b>{tx.anos}</b> {tx.anosResto}</li>
       <li class="ok">✓ {tx.ok}</li>
       <li class="nok">✕ {tx.nok}</li>
-      <li>{tx.aberto} <b>{tx.vaga}</b></li>
     </ul>
   </div>
 </section>

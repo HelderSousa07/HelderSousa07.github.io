@@ -18,16 +18,20 @@ test('Estudos na home: data, itens e link para a página', async ({ page }) => {
   await expect(page.locator('#studies').getByRole('link', { name: /full routine/ })).toHaveAttribute('href', '/en/studies/');
 });
 
-test('contato: frase de vaga e experiência resumida, mais recente primeiro', async ({ page }) => {
+test('contato: título neutro, vaga só numa linha discreta no fim, experiência resumida', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#contato h2')).toHaveText('Aberto a conversas sobre vagas de QA Engineer Sênior e AI QA, remotas ou híbridas.');
+  await expect(page.locator('#contato h2')).toHaveText('Contato');
+  await expect(page.locator('#contato .aberto')).toHaveText('aberto a QA Engineer Sênior · AI QA');
+  await expect(page.locator('.faixa')).not.toContainText('aberto');
   const xp = page.locator('#experiencia ol > li');
   await expect(xp).toHaveCount(5);
   await expect(xp.first()).toContainText('QA Engineer III');
   await expect(xp.last()).toContainText('2018');
   await expect(page.locator('#experiencia ul')).toHaveCount(0); // sem bullets na home
   await page.goto('/en/');
-  await expect(page.locator('#contact h2')).toHaveText('Open to conversations about Senior QA Engineer and AI QA roles, remote or hybrid.');
+  await expect(page.locator('#contact h2')).toHaveText('Contact');
+  await expect(page.locator('#contact .aberto')).toHaveText('open to Senior QA Engineer · AI QA');
+  await expect(page.locator('.faixa')).not.toContainText('open to');
 });
 
 test('contato tem GitHub, Instagram e os dois CVs em PDF', async ({ page, request }) => {

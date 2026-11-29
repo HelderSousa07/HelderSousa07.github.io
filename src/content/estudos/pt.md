@@ -1,6 +1,6 @@
 ---
 titulo: Estudos
-resumo: Minha rotina de estudos rumo a uma vaga de QA Engineer Sênior com IA. Atualizo quando muda.
+resumo: Minha rotina de estudos de IA aplicada a QA. Atualizo quando muda.
 atualizado: 2026-11-29
 agora:
   - Construindo o harness que decide se um VLM pode aprovar fotos de cardápio.

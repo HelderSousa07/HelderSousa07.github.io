@@ -1,6 +1,6 @@
 ---
 titulo: Studies
-resumo: My study routine toward a Senior QA Engineer role focused on AI. I update it when it changes.
+resumo: My study routine on AI applied to QA. I update it when it changes.
 atualizado: 2026-11-29
 agora:
   - Building the harness that decides whether a VLM can approve menu photos.

@@ -7,12 +7,12 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const tx = {
   pt: {
-    frase: 'Aberto a conversas sobre vagas de QA Engineer Sênior e AI QA, remotas ou híbridas.',
+    titulo: 'Contato', aberto: 'aberto a QA Engineer Sênior · AI QA',
     cvPt: 'CV em português (PDF)', cvEn: 'CV em inglês (PDF)',
     rodape: 'Remoto ou híbrido, de Manaus. Este site passa por testes Playwright e axe antes de cada deploy.',
   },
   en: {
-    frase: 'Open to conversations about Senior QA Engineer and AI QA roles, remote or hybrid.',
+    titulo: 'Contact', aberto: 'open to Senior QA Engineer · AI QA',
     cvPt: 'CV in Portuguese (PDF)', cvEn: 'CV in English (PDF)',
     rodape: 'Remote or hybrid, from Manaus, Brazil. This site runs Playwright and axe tests before every deploy.',
   },
@@ -28,7 +28,7 @@ const links = [
   <div class="container">
     <div class="grade">
       <div>
-        <h2 class="titulo">{tx.frase}</h2>
+        <h2 class="titulo">{tx.titulo}</h2>
         <ul class="links">
           {links.map((l) => <li><a href={l.href} rel="me">{l.texto}</a></li>)}
         </ul>
@@ -39,6 +39,7 @@ const links = [
       </div>
       <Experiencia lang={lang} />
     </div>
+    <p class="aberto mono">{tx.aberto}</p>
     <p class="rodape mono">{tx.rodape}</p>
   </div>
 </section>
@@ -54,7 +55,10 @@ const links = [
   .cvs { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
   .botao { padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1.5px solid #fff; color: #fff; }
   .botao.cheio { background: #fff; color: #161617; }
-  .rodape { margin: 64px 0 0; max-width: none; font-size: 12.5px; color: #a3a5a8; }
+  /* discreto de propósito: a vaga não é destaque do site */
+  .aberto, .rodape { max-width: none; font-size: 12.5px; color: #a3a5a8; }
+  .aberto { margin: 64px 0 0; }
+  .rodape { margin: 6px 0 0; }
   @media (max-width: 900px) {
     .fim { padding-top: 72px; }
     .grade { grid-template-columns: 1fr; gap: 40px; }
