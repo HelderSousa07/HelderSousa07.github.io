@@ -1,0 +1,39 @@
+---
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+---
+<!-- o rótulo é fixo; o estado vai no aria-pressed -->
+<button type="button" class="tema" aria-pressed="false" data-tema-botao>
+  <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+    <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+  </svg>
+  <span class="sr-only">{lang === 'pt' ? 'Tema escuro' : 'Dark theme'}</span>
+</button>
+
+<script>
+  const raiz = document.documentElement;
+  const escuroSistema = matchMedia('(prefers-color-scheme: dark)');
+  const efetivo = () => raiz.dataset.tema ?? (escuroSistema.matches ? 'escuro' : 'claro');
+  for (const botao of document.querySelectorAll<HTMLButtonElement>('[data-tema-botao]')) {
+    const sincroniza = () => botao.setAttribute('aria-pressed', String(efetivo() === 'escuro'));
+    sincroniza();
+    escuroSistema.addEventListener('change', sincroniza);
+    botao.addEventListener('click', () => {
+      const novo = efetivo() === 'escuro' ? 'claro' : 'escuro';
+      raiz.dataset.tema = novo;
+      try { localStorage.setItem('tema', novo); } catch { /* sem storage: vale só nesta página */ }
+      sincroniza();
+    });
+  }
+</script>
+
+<style>
+  .tema {
+    display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0;
+    border: 1px solid currentColor; border-radius: 999px; background: none; color: inherit; cursor: pointer;
+  }
+  .tema[aria-pressed='true'] { background: currentColor; }
+  .tema[aria-pressed='true'] svg { color: var(--fundo); }
+</style>

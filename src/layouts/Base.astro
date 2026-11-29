@@ -26,6 +26,8 @@ const urlPt = lang === 'pt' ? canonica : alternativa && new URL(alternativa, Ast
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* antes de qualquer CSS: aplica o tema escolhido no botão, sem piscar */}
+    <script is:inline>try{const t=localStorage.getItem('tema');if(t==='claro'||t==='escuro')document.documentElement.dataset.tema=t}catch{}</script>
     <title>{tituloCompleto}</title>
     <meta name="description" content={descricao} />
     {rascunho && <meta name="robots" content="noindex" />}

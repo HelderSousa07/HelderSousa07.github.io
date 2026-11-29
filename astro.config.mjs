@@ -33,16 +33,16 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: 'Hanken Grotesk',
+      name: 'Bricolage Grotesque',
       cssVariable: '--fonte-texto',
-      weights: [300, 400, 500],
+      weights: ['300 800'],
       styles: ['normal'],
       subsets: ['latin'],
       fallbacks: ['system-ui', 'sans-serif'],
     },
     {
       provider: fontProviders.google(),
-      name: 'IBM Plex Mono',
+      name: 'JetBrains Mono',
       cssVariable: '--fonte-mono',
       weights: [400, 500],
       styles: ['normal'],

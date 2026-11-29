@@ -1,37 +1,22 @@
+/* Cada token: light-dark(claro, escuro). O tema segue o sistema; data-tema no <html> fixa a escolha do botão. */
 :root {
-  --papel: #fafaf7;
-  --tinta: #161a17;
-  --floresta: #2b5a44;
-  --musgo: #e3ebe4;
-  --musgo-2: #eef2ec;
-  --cinza-2: #4b514b;
-  /* briefing: #7B8079 e #94701F; escurecidos para passar contraste AA (4.5:1) como texto */
-  --cinza-3: #696d67;
-  --linha: #e4e6e0;
-  --ambar: #85651c;
-  --ambar-fundo: #f1eee4;
-  --spec-fundo: #f2f3ee;
-
   color-scheme: light dark;
 
-  --raio: 10px;
-  --largura: 1120px;
-  --margem: clamp(20px, 5vw, 40px);
-}
+  --fundo: light-dark(#f1f1ef, #161718);
+  --folha: light-dark(#ffffff, #1f2022);
+  --tinta: light-dark(#161617, #ececea);
+  --cinza: light-dark(#5b5d60, #a7a9ac);
+  /* mais escuro que nos mockups (#8a8c8f / #808387) para passar contraste AA sobre --fundo e --folha */
+  --cinza-2: light-dark(#6b6d70, #8d9094);
+  --linha: light-dark(#d9d9d6, #2e3033);
+  --verde: light-dark(#1e7a4c, #6fcf9a);
+  --verde-fundo: light-dark(#e4f1ea, #16291f);
+  --verm: light-dark(#bf3622, #f2907b);
+  --verm-fundo: light-dark(#f8e6e2, #351d18);
 
-/* Tema escuro: segue a preferência do sistema. Mesmos papéis, tons de verde-acinzentado (sem preto puro nem neon). */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --papel: #141715;
-    --tinta: #e6e8e3;
-    --floresta: #8fc3a6;
-    --musgo: #233129;
-    --musgo-2: #1b211d;
-    --cinza-2: #b3b8b1;
-    --cinza-3: #8d928b;
-    --linha: #2b302c;
-    --ambar: #d2b06a;
-    --ambar-fundo: #2b261a;
-    --spec-fundo: #1c201d;
-  }
+  --raio: 10px;
+  --largura: 1200px;
+  --margem: clamp(20px, 4vw, 40px);
 }
+:root[data-tema='claro'] { color-scheme: light; }
+:root[data-tema='escuro'] { color-scheme: dark; }

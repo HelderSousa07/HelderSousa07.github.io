@@ -70,22 +70,22 @@ const textos = {
     margin: 18px 0 0;
     font-size: 23px;
     line-height: 1.3;
-    color: var(--floresta);
+    color: var(--tinta);
   }
-  .prompt { color: var(--cinza-3); }
+  .prompt { color: var(--cinza-2); }
   .cursor {
     display: inline-block;
     width: 0.55em; height: 1.05em;
     margin-left: 4px;
     vertical-align: -0.15em;
-    background: var(--floresta);
+    background: var(--tinta);
     animation: piscar 1.1s steps(1) infinite;
   }
   @keyframes piscar { 50% { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) {
     .cursor { animation: none; }
   }
-  .frase { margin: 32px 0 0; color: var(--cinza-2); font-size: 18px; max-width: 44ch; }
+  .frase { margin: 32px 0 0; color: var(--cinza); font-size: 18px; max-width: 44ch; }
   .acoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
   .botao {
     display: inline-block;
@@ -95,10 +95,10 @@ const textos = {
     font-size: 15px; font-weight: 500;
     text-decoration: none;
   }
-  .cheio { background: var(--tinta); color: var(--papel); }
-  .cheio:hover { background: var(--floresta); border-color: var(--floresta); }
-  .contorno:hover { background: var(--musgo-2); }
-  .foto { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--raio); background: var(--musgo-2); }
+  .cheio { background: var(--tinta); color: var(--fundo); }
+  .cheio:hover { background: var(--tinta); border-color: var(--tinta); }
+  .contorno:hover { background: var(--folha); }
+  .foto { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: var(--raio); background: var(--folha); }
 
   /* no tema escuro o fundo claro da foto ofuscava o resto da página */
   @media (prefers-color-scheme: dark) { .foto { filter: brightness(0.88); } }

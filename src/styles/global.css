@@ -4,7 +4,7 @@
 html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
-  background: var(--papel);
+  background: var(--fundo);
   color: var(--tinta);
   font-family: var(--fonte-texto);
   font-weight: 400;
@@ -13,7 +13,7 @@ body {
 }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; text-underline-offset: 3px; }
-:focus-visible { outline: 2px solid var(--floresta); outline-offset: 3px; border-radius: 2px; }
+:focus-visible { outline: 2px solid var(--tinta); outline-offset: 3px; border-radius: 2px; }
 h1, h2, h3 { font-weight: 400; line-height: 1.2; margin: 0; }
 p { max-width: 68ch; }
 .mono { font-family: var(--fonte-mono); }
@@ -21,7 +21,7 @@ p { max-width: 68ch; }
 .container { width: min(100% - 2 * var(--margem), var(--largura) - 2 * var(--margem)); margin-inline: auto; }
 .pular {
   position: absolute; left: var(--margem); top: -60px;
-  background: var(--tinta); color: var(--papel); padding: 8px 14px; border-radius: 999px;
+  background: var(--tinta); color: var(--fundo); padding: 8px 14px; border-radius: 999px;
 }
 .pular:focus { top: 12px; }
 .sr-only {
