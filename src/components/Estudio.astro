@@ -1,0 +1,105 @@
+---
+import { Image } from 'astro:assets';
+import fotoRecorte from '../assets/foto-recorte.png';
+import { ancoras, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const a = ancoras[lang];
+const tx = {
+  pt: {
+    frase: 'Testo IA e uso IA para testar. Agentes que escrevem testes, harnesses que decidem se um modelo vai para produção.',
+    casos: 'Ver os casos', comece: 'Comece aqui',
+    alt: 'Helder Sousa, de óculos e moletom preto, braços cruzados',
+    anos: 'quase 5 anos', anosResto: 'em qualidade',
+    ok: 'cenários da sprint: 3–4 dias → 1 dia', nok: 'VLM: 90% < gate 94%, rejeitado',
+    aberto: 'aberto a', vaga: 'QA Engineer Sênior · AI QA', resultados: 'Resultados',
+  },
+  en: {
+    frase: 'I test AI and use AI to test. Agents that write tests, harnesses that decide whether a model ships.',
+    casos: 'See the cases', comece: 'Start here',
+    alt: 'Helder Sousa, wearing glasses and a black hoodie, arms crossed',
+    anos: 'almost 5 years', anosResto: 'in quality',
+    ok: 'sprint scenarios: 3–4 days → 1 day', nok: 'VLM: 90% < 94% gate, rejected',
+    aberto: 'open to', vaga: 'Senior QA Engineer · AI QA', resultados: 'Results',
+  },
+}[lang];
+---
+<section class="estudio">
+  <h1 class="nome-gigante">Helder Sousa</h1>
+  <div class="container apresenta-caixa">
+    <div class="apresenta">
+      <p class="cargo mono">QA Engineer · AI QA · Manaus</p>
+      <p class="frase">{tx.frase}</p>
+      <div class="acoes">
+        <a class="botao cheio" href={`#${a.casos}`}>{tx.casos}</a>
+        <a class="botao" href={`#${a.comece}`}>{tx.comece}</a>
+      </div>
+    </div>
+  </div>
+  <Image class="retrato" src={fotoRecorte} widths={[480, 800, 1100]} sizes="(max-width: 900px) 88vw, 560px"
+         format="webp" alt={tx.alt} loading="eager" fetchpriority="high" />
+  <div class="faixa">
+    <ul class="container mono" aria-label={tx.resultados}>
+      <li><b>{tx.anos}</b> {tx.anosResto}</li>
+      <li class="ok">✓ {tx.ok}</li>
+      <li class="nok">✕ {tx.nok}</li>
+      <li>{tx.aberto} <b>{tx.vaga}</b></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  /* o fundo continua o cinza da foto, para o retrato recortado não ter borda */
+  .estudio {
+    position: relative; height: min(820px, 100svh); min-height: 640px; overflow: hidden; isolation: isolate; color: #fff;
+    background: radial-gradient(ellipse 50% 75% at 72% 58%,
+      light-dark(#8a8c8f, #5f6164) 0%, light-dark(#6c6d6f, #3a3b3d) 45%, light-dark(#4d4d4c, #161718) 100%);
+  }
+  /* capa de revista: o nome no topo, e a cabeça passa na frente da base das letras */
+  .nome-gigante {
+    position: absolute; z-index: 1; left: 0; right: 0; top: 92px; margin: 0;
+    /* alinha com a borda esquerda do .container */
+    padding-left: max(var(--margem), calc((100% - var(--largura)) / 2 + var(--margem)));
+    font-weight: 700; font-size: min(14vw, 180px); line-height: .86; letter-spacing: -0.055em;
+    color: #f4f4f2; white-space: nowrap; pointer-events: none;
+  }
+  .retrato {
+    position: absolute; z-index: 2; right: max(0px, calc(50% - 600px)); bottom: 0; height: 80%; width: auto; max-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%); mask-image: linear-gradient(90deg, transparent 0, #000 9%);
+  }
+  /* o cabeçalho (absoluto) ocupa ~80px do topo */
+  .apresenta-caixa { position: relative; z-index: 3; padding-top: calc(80px + min(250px, 21vw)); }
+  .apresenta { max-width: 440px; }
+  .cargo { margin: 0; font-size: 14px; font-weight: 500; color: #f2f2f2; }
+  .frase {
+    margin: 14px 0 0; font-size: clamp(20px, 2vw, 26px); line-height: 1.3; font-weight: 300; letter-spacing: -0.01em;
+    text-shadow: 0 1px 18px rgba(40, 40, 40, .25);
+  }
+  .acoes { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+  .botao { padding: 11px 20px; border-radius: 999px; font-weight: 600; font-size: 15px; text-decoration: none; border: 1.5px solid #fff; color: #fff; }
+  .botao.cheio { background: light-dark(#161617, #fff); border-color: light-dark(#161617, #fff); color: light-dark(#fff, #161718); }
+  .estudio :focus-visible { outline-color: #fff; }
+  .faixa {
+    position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; font-size: 13px; color: #e8e8e6;
+    background: light-dark(#161617, #0f1011); border-top: 1px solid light-dark(transparent, var(--linha));
+  }
+  .faixa ul { list-style: none; margin-block: 0; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 4px 28px; }
+  .faixa b { color: #fff; font-weight: 500; }
+  .ok { color: #7fd1a3; }
+  .nok { color: #ff9a85; }
+
+  @media (max-width: 900px) {
+    .estudio { height: auto; min-height: 0; display: flex; flex-direction: column; }
+    .apresenta-caixa { order: 1; padding-top: 88px; }
+    .nome-gigante { position: relative; order: 2; top: auto; font-size: 25vw; margin-top: 28px; white-space: normal; line-height: .9; }
+    .retrato { position: relative; order: 3; display: block; height: auto; width: 88%; max-width: 480px; margin: -12vw auto 0; right: auto; }
+    .faixa { position: relative; order: 4; }
+    .faixa ul { gap: 4px 20px; padding: 14px 0; }
+  }
+  /* tablet: o nome cabe numa linha; em duas ficaria maior que a foto */
+  @media (min-width: 601px) and (max-width: 900px) {
+    .nome-gigante { font-size: 14.5vw; white-space: nowrap; }
+    .retrato { margin-top: -11vw; }
+  }
+</style>

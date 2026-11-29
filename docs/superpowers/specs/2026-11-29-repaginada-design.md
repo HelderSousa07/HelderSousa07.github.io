@@ -29,7 +29,7 @@ Menu: A prova, Casos, Comece aqui, Estudos, Baixar CV (PDF no idioma da página)
 - Cinza neutro; cor só onde há resultado de teste (verde passou, vermelho reprovou).
 - Títulos moderados (seção até 42px, nome do hero até 180px).
 - Tema claro e escuro: segue a preferência do sistema por padrão, com botão no menu que troca e lembra a escolha. Testes axe nos dois.
-- Foto recortada gerada a partir de `src/assets/foto-helder.jpg` (script em `docs/mockups/_recorte.cjs`).
+- Foto recortada gerada a partir de `src/assets/foto-helder.jpg` (script em `scripts/gerar-recorte.mjs`, saída `src/assets/foto-recorte.png`).
 
 ## Conteúdo e organização
 - Projeto = estudo de caso. Todo Projeto tem uma Frente (IA no QA ou Testar IA); Conteúdo pode ter ou não.
