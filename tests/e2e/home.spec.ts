@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test('home tem as seções na ordem do briefing', async ({ page }) => {
   await page.goto('/');
-  const sels = ['.estudio', '#contato'];
+  const sels = ['.estudio', '#prova', '#contato'];
   const ys: number[] = [];
   for (const s of sels) ys.push((await page.locator(s).boundingBox())!.y);
   expect([...ys].sort((a, b) => a - b)).toEqual(ys);
@@ -33,4 +33,17 @@ test('contato tem GitHub, Instagram e os dois CVs em PDF', async ({ page, reques
     expect(r.status()).toBe(200);
     expect(r.headers()['content-type']).toContain('application/pdf');
   }
+});
+
+test('A prova: história só × com wiki e placar', async ({ page }) => {
+  await page.goto('/');
+  const p = page.locator('#prova');
+  await expect(p.getByRole('heading', { level: 2 })).toHaveText('Por que contexto importa mais que prompt');
+  await expect(p.locator('pre')).toHaveCount(2);
+  await expect(p.locator('pre').last()).toContainText('Coupon replaced');
+  const linhas = p.locator('table tbody tr');
+  await expect(linhas.nth(0)).toContainText(/37%.*88–96%/);
+  await expect(linhas.nth(1)).toContainText(/0%.*95–100%/);
+  await page.goto('/en/');
+  await expect(page.locator('#proof').getByRole('heading', { level: 2 })).toHaveText('Why context matters more than the prompt');
 });

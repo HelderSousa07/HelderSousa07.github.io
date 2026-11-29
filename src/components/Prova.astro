@@ -1,0 +1,93 @@
+---
+import { ancoras, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const tx = {
+  pt: {
+    titulo: 'Por que contexto importa mais que prompt',
+    apoio: 'Mesma história, mesmo modelo, mesmo critério. A única diferença é o modelo poder consultar a wiki do produto.',
+    criterio: 'critério de aceite', regra: '“Só um cupom pode ser aplicado por pedido.”',
+    so: 'Só com a história', falso: '✕ falso bug', notaSo: 'Parece específico e está errado: na loja, o segundo cupom substitui o primeiro.',
+    com: 'Com a wiki do produto', cita: '✓ cita a fonte', notaCom: 'A regra está na wiki, não na história. Nenhum prompt adivinha isso.',
+    legendaTabela: 'Resultado medido nas duas versões', medido: 'Medido em 5 histórias com gabarito', colSo: 'Só a história', colCom: 'História + wiki',
+    fatos: 'Fatos esperados nos cenários', fontes: 'Fontes citadas', fonte: 'fonte',
+    legenda: 'Dois modelos de empresas diferentes, métricas determinísticas que rodam no CI sem chave de API.',
+  },
+  en: {
+    titulo: 'Why context matters more than the prompt',
+    apoio: 'Same story, same model, same criteria. The only difference is whether the model can look up the product wiki.',
+    criterio: 'acceptance criterion', regra: '“Only one coupon can be applied per order.”',
+    so: 'Story only', falso: '✕ false bug', notaSo: 'Looks specific and is wrong: in this store, the second coupon replaces the first.',
+    com: 'With the product wiki', cita: '✓ cites the source', notaCom: 'The rule lives in the wiki, not in the story. No prompt can guess it.',
+    legendaTabela: 'Result measured on both versions', medido: 'Measured on 5 stories with an answer key', colSo: 'Story only', colCom: 'Story + wiki',
+    fatos: 'Expected facts in the scenarios', fontes: 'Sources cited', fonte: 'source',
+    legenda: 'Two models from different companies, deterministic metrics that run in CI without an API key.',
+  },
+}[lang];
+---
+<section class="secao" id={ancoras[lang].prova}>
+  <div class="container">
+    <div class="cab"><h2 class="titulo">{tx.titulo}</h2><p>{tx.apoio}</p></div>
+    <p class="historia"><span class="mono">{tx.criterio}</span>{tx.regra}</p>
+    <div class="duelo">
+      <div class="lado">
+        <div class="topo">{tx.so}<span class="selo nok mono">{tx.falso}</span></div>
+        <pre tabindex="0" lang="en"><span class="k">Scenario:</span> Second coupon is rejected
+<span class="k">Given</span> the coupon "FIRST10" is applied
+<span class="k">When</span> the shopper applies "SECOND15"
+<span class="k">Then</span> <span class="errado">the message "Only one coupon can be
+     applied per order" is displayed</span></pre>
+        <p class="nota">{tx.notaSo}</p>
+      </div>
+      <div class="lado">
+        <div class="topo">{tx.com}<span class="selo ok mono">{tx.cita}</span></div>
+        <pre tabindex="0" lang="en"><span class="k">Scenario:</span> Second coupon replaces the first
+<span class="k">Given</span> the customer applied "FIRST10"
+<span class="k">When</span> the customer applies "SECOND20"
+<span class="k">Then</span> <span class="certo">the system displays "Coupon replaced"</span>
+<span class="k"># {tx.fonte}: coupons#applying-a-coupon</span></pre>
+        <p class="nota">{tx.notaCom}</p>
+      </div>
+    </div>
+    <table class="placar">
+      <caption class="sr-only">{tx.legendaTabela}</caption>
+      <thead><tr><th scope="col">{tx.medido}</th><th scope="col">{tx.colSo}</th><th scope="col">{tx.colCom}</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">{tx.fatos}</th><td class="n nok">37%</td><td class="n ok">88–96%</td></tr>
+        <tr><th scope="row">{tx.fontes}</th><td class="n nok">0%</td><td class="n ok">95–100%</td></tr>
+      </tbody>
+    </table>
+    <p class="legenda">{tx.legenda}</p>
+  </div>
+</section>
+
+<style>
+  .historia { margin: 0; max-width: none; font-weight: 500; font-size: 18px; padding: 18px 22px; background: var(--folha); border-left: 4px solid var(--tinta); }
+  .historia span { display: block; font-size: 13px; font-weight: 400; color: var(--cinza-2); margin-bottom: 4px; }
+  .duelo { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 20px; }
+  .lado { background: var(--folha); display: flex; flex-direction: column; min-width: 0; }
+  .topo { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 20px; border-bottom: 1px solid var(--linha); font-weight: 600; font-size: 15px; }
+  .selo { font-size: 12px; font-weight: 500; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .selo.nok { background: var(--verm-fundo); color: var(--verm); }
+  .selo.ok { background: var(--verde-fundo); color: var(--verde); }
+  pre { margin: 0; padding: 20px; font: 13.5px/1.75 var(--fonte-mono); white-space: pre-wrap; overflow-x: auto; color: light-dark(#2c2e31, #d4d5d3); }
+  pre .k { color: var(--cinza-2); }
+  pre .errado { background: var(--verm-fundo); color: var(--verm); }
+  pre .certo { background: var(--verde-fundo); color: var(--verde); }
+  .nota { margin: auto 0 0; padding: 14px 20px 18px; border-top: 1px solid var(--linha); font-size: 15px; color: var(--cinza); }
+  .placar { margin-top: 20px; width: 100%; border-collapse: collapse; background: var(--folha); font-size: 15px; }
+  .placar th, .placar td { padding: 14px 20px; text-align: left; border-bottom: 1px solid var(--linha); }
+  .placar thead th { font-weight: 600; color: var(--cinza); font-size: 14px; }
+  .placar tbody th { font-weight: 400; }
+  .placar td.n { font-weight: 700; font-size: 30px; line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
+  .n.nok { color: var(--verm); }
+  .n.ok { color: var(--verde); }
+  .legenda { margin: 14px 0 0; font-size: 14px; color: var(--cinza-2); }
+  @media (max-width: 900px) {
+    .duelo { grid-template-columns: 1fr; }
+    .placar th, .placar td { padding: 12px 10px; }
+    .placar td.n { font-size: 22px; }
+    pre { font-size: 12px; padding: 16px; }
+  }
+</style>
