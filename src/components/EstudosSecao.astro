@@ -1,0 +1,27 @@
+---
+import { getEntry } from 'astro:content';
+import EstudosAgora from './EstudosAgora.astro';
+import { ancoras, rota, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const estudos = (await getEntry('estudos', lang))!;
+const link = lang === 'pt' ? 'Ver a rotina completa' : 'See the full routine';
+---
+<section class="secao" id={ancoras[lang].estudos}>
+  <div class="container agora">
+    <div>
+      <h2 class="titulo">{estudos.data.titulo}</h2>
+      <p class="resumo">{estudos.data.resumo}</p>
+      <p class="link"><a href={rota(lang, 'estudos')}>{link}</a></p>
+    </div>
+    <EstudosAgora lang={lang} estudos={estudos} />
+  </div>
+</section>
+
+<style>
+  .agora { display: grid; grid-template-columns: 5fr 7fr; gap: 56px; align-items: start; }
+  .resumo { margin: 18px 0 0; color: var(--cinza); max-width: 40ch; }
+  .link { margin: 20px 0 0; font-weight: 500; }
+  @media (max-width: 900px) { .agora { grid-template-columns: 1fr; gap: 28px; } }
+</style>

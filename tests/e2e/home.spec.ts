@@ -2,23 +2,32 @@ import { test, expect } from '@playwright/test';
 
 test('home tem as seções na ordem do briefing', async ({ page }) => {
   await page.goto('/');
-  const sels = ['.estudio', '#prova', '#casos', '#comece', '.citacao', '#conteudo', '#contato'];
+  const sels = ['.estudio', '#prova', '#casos', '#comece', '.citacao', '#conteudo', '#estudos', '#contato'];
   const ys: number[] = [];
   for (const s of sels) ys.push((await page.locator(s).boundingBox())!.y);
   expect([...ys].sort((a, b) => a - b)).toEqual(ys);
 });
 
-test('experiência é uma lista ordenada, mais recente primeiro, com bullets na língua certa', async ({ page }) => {
+test('Estudos na home: data, itens e link para a página', async ({ page }) => {
   await page.goto('/');
-  const itens = page.locator('#experiencia ol > li');
-  await expect(itens).toHaveCount(5);
-  await expect(itens.first()).toContainText('QA Engineer III');
-  await expect(itens.last()).toContainText('08/2018');
-  // vírgula dentro do texto não pode partir o bullet em dois
-  await expect(itens.nth(2).locator('ul li')).toHaveCount(1);
-  await expect(itens.first()).toContainText('3–4 dias para 1 dia');
+  const e = page.locator('#estudos');
+  await expect(e.locator('time[datetime]')).toBeVisible();
+  await expect(e.locator('li')).toHaveCount(3);
+  await expect(e.getByRole('link', { name: /rotina completa/ })).toHaveAttribute('href', '/estudos/');
   await page.goto('/en/');
-  await expect(page.locator('#experience ol > li').first()).toContainText('3–4 days to 1 day');
+  await expect(page.locator('#studies').getByRole('link', { name: /full routine/ })).toHaveAttribute('href', '/en/studies/');
+});
+
+test('contato: frase de vaga e experiência resumida, mais recente primeiro', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('#contato h2')).toHaveText('Aberto a conversas sobre vagas de QA Engineer Sênior e AI QA, remotas ou híbridas.');
+  const xp = page.locator('#experiencia ol > li');
+  await expect(xp).toHaveCount(5);
+  await expect(xp.first()).toContainText('QA Engineer III');
+  await expect(xp.last()).toContainText('2018');
+  await expect(page.locator('#experiencia ul')).toHaveCount(0); // sem bullets na home
+  await page.goto('/en/');
+  await expect(page.locator('#contact h2')).toHaveText('Open to conversations about Senior QA Engineer and AI QA roles, remote or hybrid.');
 });
 
 test('contato tem GitHub, Instagram e os dois CVs em PDF', async ({ page, request }) => {
