@@ -2,6 +2,11 @@
 titulo: Agente que escreve os cenários de teste da sprint
 resumo: Um agente de IA que lê as histórias da sprint, consulta a documentação do produto e propõe cenários de teste para o time revisar.
 status: publicado
+frente: ia-no-qa
+resultado:
+  valor: "1 dia"
+  legenda: antes 3 a 4, com quase o dobro de cobertura
+  passou: true
 categoria: caso-real
 metricas:
   - valor: 88–96%

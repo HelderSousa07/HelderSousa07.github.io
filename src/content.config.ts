@@ -10,6 +10,10 @@ const projetos = defineCollection({
     resumo: z.string(),
     status: z.enum(['publicado', 'em-construcao']),
     categoria: z.enum(['caso-real', 'laboratorio']),
+    // Frente (GLOSSARY.md): todo Projeto pertence a uma
+    frente: z.enum(['ia-no-qa', 'testar-ia']),
+    // o número do cartão na home; passou = verde, reprovou = vermelho
+    resultado: z.object({ valor: z.string(), legenda: z.string(), passou: z.boolean() }).optional(),
     metricas: z.array(z.object({ valor: z.string(), legenda: z.string() })).default([]),
     stack: z.array(z.string()),
     links: z

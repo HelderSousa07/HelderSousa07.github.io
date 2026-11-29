@@ -1,17 +1,19 @@
 import { test, expect } from '@playwright/test';
 
-test('home: publicado em destaque com métricas, em construção na coluna estreita', async ({ page }) => {
+test('home: dois casos com Frente, status e resultado colorido', async ({ page }) => {
   await page.goto('/');
-  const secao = page.locator('section#projetos');
-  await expect(secao.getByRole('heading', { level: 2, name: 'Projetos' })).toBeVisible();
-  const destaque = secao.locator('.destaque');
-  await expect(destaque).toContainText('✓ publicado');
-  await expect(destaque.locator('.metrica')).toHaveCount(2);
-  await expect(destaque).toContainText('88–96%');
-  await expect(destaque).toContainText('fatos esperados, antes 37%');
-  await expect(destaque).toContainText('95–100%');
-  await expect(secao.locator('.construcao li')).toHaveCount(2);
-  await expect(secao.locator('.construcao')).toContainText('◷ em construção');
+  const casos = page.locator('#casos .caso');
+  await expect(casos).toHaveCount(2);
+  await expect(casos.nth(0)).toContainText('IA no QA');
+  await expect(casos.nth(0).locator('.r strong')).toHaveText('1 dia');
+  await expect(casos.nth(0).locator('.r strong')).toHaveClass(/passou/);
+  await expect(casos.nth(1)).toContainText('Testar IA');
+  await expect(casos.nth(1)).toContainText('em construção');
+  await expect(casos.nth(1).locator('.r strong')).toHaveText('90%');
+  await expect(casos.nth(1).locator('.r strong')).toHaveClass(/reprovou/);
+  await expect(casos.nth(1)).toHaveAttribute('href', '/projetos/menuqa-validador-de-fotos/');
+  await page.goto('/en/');
+  await expect(page.locator('#cases .caso').nth(1)).toContainText('Testing AI');
 });
 
 const secoes = {
@@ -37,5 +39,5 @@ test('/en/projects lista os três projetos em inglês', async ({ page }) => {
   await page.goto('/en/projects/');
   await expect(page.getByRole('heading', { level: 1, name: 'Projects' })).toBeVisible();
   await expect(page.getByText('✓ published')).toBeVisible();
-  await expect(page.getByText('◷ in progress')).toHaveCount(2);
+  await expect(page.getByText('◷ in progress')).toHaveCount(3);
 });

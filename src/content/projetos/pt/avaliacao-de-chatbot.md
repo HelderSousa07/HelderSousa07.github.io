@@ -3,9 +3,10 @@
 titulo: Avaliação de chatbot com golden dataset e LLM as judge
 resumo: Um conjunto de perguntas com respostas de referência e um juiz automático para medir regressões.
 status: em-construcao
+frente: testar-ia
 categoria: laboratorio
 stack: [Python, RAG, LLM as judge]
-ordem: 3
+ordem: 4
 rascunho: true
 ---
 

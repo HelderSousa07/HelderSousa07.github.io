@@ -3,9 +3,10 @@
 titulo: Standardized bug reports with an LLM
 resumo: Turning a loose report into a complete bug, with steps, expected result and evidence.
 status: em-construcao
+frente: ia-no-qa
 categoria: laboratorio
 stack: [LLM, Prompt engineering]
-ordem: 2
+ordem: 3
 rascunho: true
 ---
 

@@ -1,0 +1,60 @@
+---
+import StatusTag from './StatusTag.astro';
+import { projetosPorLang } from '../lib/projetos';
+import { ancoras, rota, type Lang } from '../i18n/ui';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const projetos = (await projetosPorLang(lang)).filter((p) => !p.data.rascunho);
+const tx = {
+  pt: { titulo: 'Casos', apoio: 'Projetos públicos com problema, medida e repositório.', frente: { 'ia-no-qa': 'IA no QA', 'testar-ia': 'Testar IA' }, todos: 'Ver todos os projetos' },
+  en: { titulo: 'Cases', apoio: 'Public projects with the problem, the measurement and the repo.', frente: { 'ia-no-qa': 'AI in QA', 'testar-ia': 'Testing AI' }, todos: 'See all projects' },
+}[lang];
+---
+<section class="secao" id={ancoras[lang].casos}>
+  <div class="container">
+    <div class="cab"><h2 class="titulo">{tx.titulo}</h2><p>{tx.apoio}</p></div>
+    <div class="casos">
+      {projetos.map(({ slug, data }) => (
+        <a class="caso" href={rota(lang, 'projetos', slug)}>
+          <span class="frente mono">{tx.frente[data.frente]}</span>
+          <div>
+            <h3>{data.titulo}</h3>
+            <p>{data.resumo}</p>
+            <StatusTag status={data.status} lang={lang} />
+          </div>
+          {data.resultado && (
+            <div class="r">
+              <strong class={data.resultado.passou ? 'passou' : 'reprovou'}>{data.resultado.valor}</strong>
+              <span>{data.resultado.legenda}</span>
+            </div>
+          )}
+        </a>
+      ))}
+    </div>
+    <p class="todos"><a href={rota(lang, 'projetos')}>{tx.todos}</a></p>
+  </div>
+</section>
+
+<style>
+  .casos { border-top: 2px solid var(--tinta); }
+  .caso {
+    display: grid; grid-template-columns: 140px 1fr 260px; gap: 32px; padding: 32px 0;
+    border-bottom: 1px solid var(--linha); align-items: start; text-decoration: none;
+  }
+  .caso:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
+  .frente { font-size: 13px; font-weight: 500; color: var(--cinza-2); padding-top: 8px; }
+  h3 { font-weight: 600; font-size: clamp(22px, 2.1vw, 27px); line-height: 1.15; letter-spacing: -0.025em; }
+  .caso p { margin: 10px 0 14px; color: var(--cinza); max-width: 56ch; }
+  .r { text-align: right; }
+  .r strong { display: block; font-weight: 700; font-size: 50px; line-height: .9; letter-spacing: -0.05em; }
+  .passou { color: var(--verde); }
+  .reprovou { color: var(--verm); }
+  .r span { display: block; margin-top: 8px; font-size: 14px; color: var(--cinza); }
+  .todos { margin: 24px 0 0; font-weight: 500; }
+  @media (max-width: 900px) {
+    .caso { grid-template-columns: 1fr; gap: 10px; }
+    .frente { padding-top: 0; }
+    .r { text-align: left; }
+  }
+</style>

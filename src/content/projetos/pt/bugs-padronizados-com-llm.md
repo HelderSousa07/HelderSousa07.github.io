@@ -3,9 +3,10 @@
 titulo: Relatos de bug padronizados com LLM
 resumo: Transformar um relato solto em um bug completo, com passos, esperado e evidência.
 status: em-construcao
+frente: ia-no-qa
 categoria: laboratorio
 stack: [LLM, Prompt engineering]
-ordem: 2
+ordem: 3
 rascunho: true
 ---
 

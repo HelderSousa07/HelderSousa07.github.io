@@ -2,6 +2,11 @@
 titulo: An agent that writes the sprint's test scenarios
 resumo: An AI agent that reads the sprint's user stories, checks the product documentation and proposes test scenarios for the team to review.
 status: publicado
+frente: ia-no-qa
+resultado:
+  valor: "1 day"
+  legenda: was 3 to 4, with almost twice the coverage
+  passou: true
 categoria: caso-real
 metricas:
   - valor: 88–96%

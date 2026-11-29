@@ -94,7 +94,8 @@ const contexto = [
   .corpo { max-width: 68ch; }
   .corpo :global(h2) { font-size: 23px; font-weight: 400; letter-spacing: -0.015em; margin-top: 48px; }
   .corpo :global(p) { color: var(--cinza); }
-  .corpo :global(table) { border-collapse: collapse; margin: 24px 0; font-size: 15px; }
+  /* tabela larga rola sozinha em vez de alargar a página no celular */
+  .corpo :global(table) { border-collapse: collapse; margin: 24px 0; font-size: 15px; display: block; max-width: 100%; overflow-x: auto; }
   .corpo :global(th), .corpo :global(td) { text-align: left; padding: 8px 24px 8px 0; border-bottom: 1px solid var(--linha); }
   .corpo :global(th) { font-weight: 500; }
   .corpo :global(td) { color: var(--cinza); }
