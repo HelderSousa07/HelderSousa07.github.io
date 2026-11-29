@@ -3,6 +3,7 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: Calibri, Carlito, sans-serif; font-size: 11pt; line-height: 1.36; color: #000; }
 h1 { margin: 0; text-align: center; color: #1f4e79; font-size: 18pt; font-weight: 700; letter-spacing: 0.01em; }
+.cargo { margin: 2pt 0 0; text-align: center; color: #1f4e79; font-size: 12pt; font-weight: 700; }
 .contato { margin: 2pt 0 0; text-align: center; color: #767676; font-size: 10pt; line-height: 1.35; }
 .contato a { color: inherit; text-decoration: none; }
 h2 { margin: 14pt 0 6pt; padding-bottom: 2pt; border-bottom: 0.75pt solid #1f4e79; color: #1f4e79; font-size: 12pt; font-weight: 700; }

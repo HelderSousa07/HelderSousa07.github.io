@@ -79,3 +79,13 @@ test('página de rascunho tem noindex; página publicada não', async ({ page })
   await page.goto('/');
   await expect(page.locator('meta[name="robots"]')).toHaveCount(0);
 });
+
+test('nenhuma página, feed ou llms.txt chama o Helder de QA Lead', async ({ page, request }) => {
+  for (const rota of ROTAS) {
+    await page.goto(rota);
+    expect((await page.content()).toLowerCase(), rota).not.toMatch(/qa lead|líder de qa|lidero/);
+  }
+  for (const rota of ['/rss.xml', '/llms.txt']) {
+    expect((await (await request.get(rota)).text()).toLowerCase(), rota).not.toContain('qa lead');
+  }
+});

@@ -13,8 +13,8 @@ const { data } = projeto;
 const outra: Lang = lang === 'pt' ? 'en' : 'pt';
 
 const tx = {
-  pt: { voltar: 'Todos os projetos', video: 'Vídeo', linkedin: 'Post no LinkedIn', repo: 'Repositório', verVideo: 'Assistir ao vídeo', copiar: 'copiar contexto', autor: 'Projeto de Helder Sousa, QA Lead (testa sistemas de IA e usa IA para testar software).', fonte: 'Fonte', resultados: 'Resultados', pergunta: 'Use o contexto acima para responder. Minha pergunta:', verPost: 'Ler o post', breve: 'Em breve.', pendente: 'PENDENTE', demo: 'Demonstração no terminal, sem áudio' },
-  en: { voltar: 'All projects', video: 'Video', linkedin: 'LinkedIn post', repo: 'Repository', verVideo: 'Watch the video', copiar: 'copy context', autor: 'A project by Helder Sousa, QA Lead (tests AI systems and uses AI to test software).', fonte: 'Source', resultados: 'Results', pergunta: 'Use the context above to answer. My question:', verPost: 'Read the post', breve: 'Coming soon.', pendente: 'PENDING', demo: 'Terminal demo, no audio' },
+  pt: { voltar: 'Todos os projetos', video: 'Vídeo', linkedin: 'Post no LinkedIn', repo: 'Repositório', verVideo: 'Assistir ao vídeo', copiar: 'copiar contexto', autor: 'Projeto de Helder Sousa, QA Engineer (testa sistemas de IA e usa IA para testar software).', fonte: 'Fonte', resultados: 'Resultados', pergunta: 'Use o contexto acima para responder. Minha pergunta:', verPost: 'Ler o post', breve: 'Em breve.', pendente: 'PENDENTE', demo: 'Demonstração no terminal, sem áudio' },
+  en: { voltar: 'All projects', video: 'Video', linkedin: 'LinkedIn post', repo: 'Repository', verVideo: 'Watch the video', copiar: 'copy context', autor: 'A project by Helder Sousa, QA Engineer (tests AI systems and uses AI to test software).', fonte: 'Source', resultados: 'Results', pergunta: 'Use the context above to answer. My question:', verPost: 'Read the post', breve: 'Coming soon.', pendente: 'PENDING', demo: 'Terminal demo, no audio' },
 }[lang];
 const vazio = data.rascunho ? tx.pendente : tx.breve;
 const frente = { pt: { 'ia-no-qa': 'IA no QA', 'testar-ia': 'Testar IA' }, en: { 'ia-no-qa': 'AI in QA', 'testar-ia': 'Testing AI' } }[lang][data.frente];

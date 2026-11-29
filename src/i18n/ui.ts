@@ -11,7 +11,7 @@ export const ui = {
     'nav.idioma': 'Idioma',
     'nav.principal': 'Principal',
     'nav.pular': 'Pular para o conteúdo',
-    'site.descricao': 'QA Lead em Manaus testando IA e usando IA para testar software.',
+    'site.descricao': 'QA Engineer em Manaus. Testo IA e uso IA para testar software.',
   },
   en: {
     'nav.prova': 'Proof',
@@ -22,7 +22,7 @@ export const ui = {
     'nav.idioma': 'Language',
     'nav.principal': 'Main',
     'nav.pular': 'Skip to content',
-    'site.descricao': 'QA Lead in Manaus, Brazil, testing AI and using AI to test software.',
+    'site.descricao': 'QA Engineer in Manaus, Brazil. I test AI and use AI to test software.',
   },
 } as const;
 
