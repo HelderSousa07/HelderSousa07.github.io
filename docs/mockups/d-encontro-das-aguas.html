@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup D · Encontro das Águas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* as cores dos dois rios no encontro das águas */
+    --negro: #2a1a11; --negro-2: #3a281d; --solimoes: #c9a678; --solimoes-2: #e7d6bd;
+    --papel: #f8f6f2; --tinta: #23180f; --cinza: #6b5f55; --linha: #e2dbd1; --verde: #3f6b4e; --verm: #a63a24;
+    --disp: 'Bricolage Grotesque', system-ui, sans-serif; --serif: 'Newsreader', Georgia, serif;
+    --largura: 1180px; --margem: clamp(20px, 4vw, 44px);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 19px/1.65 var(--serif); }
+  a { color: inherit; text-underline-offset: 4px; }
+  :focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
+  h1, h2, h3, p { margin: 0; }
+  .c { width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; }
+
+  header { position: absolute; inset: 0 0 auto; z-index: 2; }
+  header .c { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; font-family: var(--disp); }
+  .nome { color: var(--solimoes-2); font-weight: 600; text-decoration: none; }
+  nav { display: flex; gap: 24px; font-size: 15px; align-items: center; }
+  nav a { text-decoration: none; color: var(--negro); font-weight: 600; }
+  .cv { background: var(--negro); color: var(--solimoes-2) !important; padding: 7px 16px; border-radius: 999px; }
+
+  /* hero: as duas águas lado a lado; é o único gesto grande do site */
+  .hero { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 640px; font-family: var(--disp); }
+  .agua { padding: 150px var(--margem) 64px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .negro { background: var(--negro); color: var(--solimoes-2); align-items: flex-end; text-align: right; }
+  .solimoes { background: var(--solimoes); color: var(--negro); }
+  .hero h1 { font-weight: 800; font-size: clamp(48px, 7.8vw, 116px); line-height: .9; letter-spacing: -0.04em; max-width: 7ch; }
+  .solimoes h1 { max-width: 9ch; }
+  .frente-nome { margin-top: 28px; font-size: 15px; font-weight: 600; opacity: .8; }
+  .divisa { position: absolute; top: 0; bottom: 0; left: calc(50% - 20px); width: 40px; pointer-events: none; }
+
+  .intro { display: grid; grid-template-columns: 5fr 6fr; gap: 64px; padding: 64px 0 80px; }
+  .intro .quem { font-family: var(--disp); font-size: 28px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.2; }
+  .intro p + p { margin-top: 16px; }
+  .intro .lead { color: var(--cinza); }
+  .acoes { display: flex; gap: 12px; margin-top: 28px; font-family: var(--disp); flex-wrap: wrap; }
+  .botao { padding: 12px 22px; border-radius: 999px; border: 1.5px solid var(--tinta); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .cheio { background: var(--tinta); color: var(--papel); }
+
+  h2 { font-family: var(--disp); font-size: clamp(40px, 5vw, 64px); font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .secao { padding: 80px 0; border-top: 1px solid var(--linha); }
+
+  .projetos { display: grid; grid-template-columns: 1fr 1fr; margin-top: 40px; }
+  .proj { padding: 40px; display: flex; flex-direction: column; min-height: 460px; }
+  .proj.n { background: var(--negro); color: var(--solimoes-2); }
+  .proj.s { background: var(--solimoes-2); color: var(--negro); }
+  .meta { display: flex; justify-content: space-between; font: 600 14px var(--disp); opacity: .85; }
+  .proj h3 { margin-top: 28px; font: 600 30px/1.1 var(--disp); letter-spacing: -0.025em; }
+  .proj p { margin-top: 14px; opacity: .85; }
+  .grande { margin-top: auto; padding-top: 32px; font-family: var(--disp); }
+  .grande strong { display: block; font-size: 96px; font-weight: 800; letter-spacing: -0.05em; line-height: .85; }
+  .proj.n strong { color: var(--solimoes); }
+  .proj.s strong { color: var(--verm); }
+  .grande span { display: block; margin-top: 10px; font-size: 15px; opacity: .85; }
+  .ler { margin-top: 24px; font: 600 15px var(--disp); }
+
+  .lista { margin-top: 40px; }
+  .item { display: grid; grid-template-columns: 120px 1fr 120px; gap: 32px; padding: 24px 0; border-top: 1px solid var(--linha); align-items: baseline; }
+  .tipo { font: 600 14px var(--disp); color: var(--cinza); }
+  .item h3 { font: 500 24px/1.25 var(--serif); }
+  .item p { margin-top: 4px; color: var(--cinza); font-size: 17px; }
+  .agua-tag { font: 600 13px var(--disp); text-align: right; }
+  .agua-tag::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }
+  .t-n::before { background: var(--negro); } .t-s::before { background: var(--solimoes); }
+
+  .estudos { margin-top: 40px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+  .estudos h3 { font: 600 19px var(--disp); }
+  .estudos p { margin-top: 8px; color: var(--cinza); }
+  .pend { color: var(--verm); font: 600 14px var(--disp); }
+
+  .final { background: var(--negro); color: var(--solimoes-2); padding: 88px 0 48px; }
+  .final .grade { display: grid; grid-template-columns: 7fr 5fr; gap: 64px; }
+  .final h2 { color: var(--solimoes); font-size: clamp(34px, 4.4vw, 56px); }
+  .links { display: flex; gap: 24px; margin-top: 32px; flex-wrap: wrap; font: 600 16px var(--disp); }
+  .xp { list-style: none; margin: 0; padding: 0; font-size: 17px; }
+  .xp li { padding: 12px 0; border-top: 1px solid var(--negro-2); }
+  .xp .d { display: block; font: 13px var(--disp); opacity: .7; }
+  .rod { margin-top: 64px; font: 13px var(--disp); opacity: .7; }
+
+  @media (max-width: 860px) {
+    nav a:not(.cv) { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .agua { padding: 110px var(--margem) 40px; }
+    .solimoes { padding-top: 40px; }
+    .negro { align-items: flex-start; text-align: left; }
+    .divisa { display: none; }
+    .intro, .projetos, .estudos, .final .grade { grid-template-columns: 1fr; gap: 32px; }
+    .proj { min-height: 0; padding: 32px 24px; }
+    .item { grid-template-columns: 1fr; gap: 4px; }
+    .agua-tag { text-align: left; }
+  }
+</style>
+</head>
+<body>
+<header><div class="c">
+  <a class="nome" href="#">Helder Sousa</a>
+  <nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#conteudo">Conteúdo</a><a href="#estudos">Estudos</a><a href="#sobre">Sobre</a><a class="cv" href="#">CV</a><a href="#">en</a></nav>
+</div></header>
+
+<section class="hero">
+  <div class="agua negro"><h1>Uso IA para testar.</h1><p class="frente-nome">IA no QA</p></div>
+  <div class="agua solimoes"><h1>E testo a própria IA.</h1><p class="frente-nome">Testar IA</p></div>
+  <svg class="divisa" viewBox="0 0 40 640" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M20 0 C 34 80, 6 160, 20 240 S 34 400, 18 480 S 8 600, 22 640 L 40 640 L 40 0 Z" fill="#c9a678"/>
+  </svg>
+</section>
+
+<div class="c">
+  <section class="intro">
+    <p class="quem">Sou Helder Sousa, QA Engineer em Manaus, com quase 5 anos em qualidade.</p>
+    <div>
+      <p class="lead">No encontro das águas, aqui perto, o Negro e o Solimões correm lado a lado por quilômetros sem se misturar. Meu trabalho tem duas águas assim: construo agentes que escrevem testes e harnesses que decidem se um modelo de IA pode ir para produção.</p>
+      <div class="acoes"><a class="botao cheio" href="#projetos">Ver os projetos</a><a class="botao" href="#">Baixar CV</a></div>
+    </div>
+  </section>
+</div>
+
+<section class="secao" id="projetos">
+  <div class="c">
+    <h2>Projetos</h2>
+    <div class="projetos">
+      <article class="proj n">
+        <div class="meta"><span>IA no QA</span><span>publicado</span></div>
+        <h3>Agente que escreve os cenários de teste da sprint</h3>
+        <p>Lê as histórias, consulta a wiki do produto num banco vetorial e propõe cenários para o time revisar.</p>
+        <div class="grande"><strong>1 dia</strong><span>para os cenários da sprint, antes 3 a 4, com quase o dobro de cobertura</span></div>
+        <a class="ler" href="#">Ler o caso</a>
+      </article>
+      <article class="proj s">
+        <div class="meta"><span>Testar IA</span><span>em construção</span></div>
+        <h3>Um VLM pode aprovar fotos de cardápio sozinho?</h3>
+        <p>200 fotos rotuladas, 5 regras e um gate de produção. O modelo foi reprovado pelo próprio teste.</p>
+        <div class="grande"><strong>90%</strong><span>de acurácia contra um gate de 94%: versão rejeitada</span></div>
+        <a class="ler" href="#">Acompanhar o caso</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="conteudo">
+  <div class="c">
+    <h2>Conteúdo</h2>
+    <div class="lista">
+      <div class="item"><span class="tipo">artigo</span><div><h3>Como tirei a escrita de casos de teste de 3 dias para 1</h3><p>Três versões e o problema que cada uma deixou para a próxima.</p></div><span class="agua-tag t-n">IA no QA</span></div>
+      <div class="item"><span class="tipo">guia</span><div><h3>Seu primeiro golden dataset para testar um chatbot</h3><p>30 perguntas com resposta de referência para pegar regressões.</p></div><span class="agua-tag t-s">Testar IA</span></div>
+      <div class="item"><span class="tipo">prompt</span><div><h3>Prompt para gerar cenários a partir de uma história</h3><p>Gherkin com casos de borda e dúvidas marcadas.</p></div><span class="agua-tag t-n">IA no QA</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="estudos">
+  <div class="c">
+    <h2>Estudos</h2>
+    <div class="estudos">
+      <div><h3>Estudando agora</h3><p class="pend">PENDENTE: cursos e leituras</p></div>
+      <div><h3>Rotina da semana</h3><p class="pend">PENDENTE: horas e dias</p></div>
+      <div><h3>Lab em andamento</h3><p>Validador de fotos com VLM.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="sobre">
+  <div class="c">
+    <div class="grade">
+      <div><h2>Aberto a conversas sobre vagas de QA Engineer Sênior e AI QA.</h2><div class="links"><a href="#">LinkedIn</a><a href="#">GitHub</a><a href="#">Instagram</a><a href="#">CV PT</a><a href="#">CV EN</a></div></div>
+      <ul class="xp">
+        <li><span class="d">06/2024 – atual</span>QA Engineer III, SIDIA</li>
+        <li><span class="d">01/2022 – 06/2024</span>QA Engineer II, SIDIA</li>
+        <li><span class="d">09/2020 – 08/2021</span>Desenvolvedor Android, CroSoften</li>
+        <li><span class="d">2018 – 2020</span>Estágios no TCE-AM e na Polícia Civil-AM</li>
+      </ul>
+    </div>
+    <p class="rod">Remoto ou híbrido, de Manaus. Este site passa por Playwright e axe antes de cada deploy.</p>
+  </div>
+</section>
+</body>
+</html>

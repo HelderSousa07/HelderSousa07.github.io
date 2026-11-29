@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup I · Comece aqui</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,300..700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --papel: #ffffff; --tinta: #1b1d21; --cinza: #5c6068; --cinza-2: #8b9098; --linha: #e7e8ea; --suave: #f5f6f7;
+    --link: #0b6463; --link-fundo: #e5f2f1; --verde: #1e7a4c; --verm: #b8361f;
+    --f: 'Literata', Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 18.5px/1.72 var(--f); }
+  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  a:hover { background: var(--link-fundo); }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3, p { margin: 0; }
+  /* coluna de leitura: o site é para ler */
+  .col { max-width: 700px; margin: 0 auto; padding: 0 24px; }
+
+  header { display: flex; justify-content: space-between; align-items: baseline; padding: 26px 0 0; font-size: 16px; }
+  .nome { color: var(--tinta); font-weight: 650; text-decoration: none; font-size: 18px; }
+  nav { display: flex; gap: 20px; }
+  nav a { color: var(--cinza); text-decoration: none; }
+  nav a.cv { color: var(--link); text-decoration: underline; }
+
+  .intro { display: grid; grid-template-columns: 112px 1fr; gap: 28px; padding: 72px 0 8px; align-items: start; }
+  .avatar { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: 50% 14%; background: #8c8e91; }
+  h1 { font-size: 34px; font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
+  .intro p { margin-top: 16px; }
+  .status { margin-top: 20px; font-size: 15.5px; color: var(--cinza); padding: 10px 14px; background: var(--suave); border-radius: 6px; }
+  .status b { color: var(--tinta); font-weight: 600; }
+
+  h2 { margin-top: 64px; font-size: 24px; font-weight: 600; letter-spacing: -0.015em; }
+  h2 + .sub { margin-top: 6px; color: var(--cinza); font-size: 16px; }
+
+  /* comece aqui: um caminho de três passos, por isso numerado */
+  .caminho { list-style: none; padding: 0; margin: 22px 0 0; counter-reset: passo; border-left: 2px solid var(--linha); }
+  .caminho li { position: relative; padding: 0 0 22px 28px; counter-increment: passo; }
+  .caminho li::before { content: counter(passo); position: absolute; left: -14px; top: 2px; width: 26px; height: 26px; border-radius: 50%; background: var(--tinta); color: #fff; font-size: 14px; font-weight: 600; display: grid; place-items: center; line-height: 1; }
+  .caminho a { font-weight: 600; }
+  .caminho span { display: block; color: var(--cinza); font-size: 16.5px; }
+
+  .caso { margin-top: 22px; padding: 22px 0; border-top: 1px solid var(--linha); display: grid; grid-template-columns: 1fr 130px; gap: 24px; }
+  .caso:last-of-type { border-bottom: 1px solid var(--linha); }
+  .caso h3 { font-size: 21px; font-weight: 600; line-height: 1.3; letter-spacing: -0.01em; }
+  .caso h3 a { color: var(--tinta); }
+  .caso p { margin-top: 8px; color: var(--cinza); font-size: 17px; }
+  .caso .meta { margin-top: 10px; font-size: 14.5px; color: var(--cinza-2); }
+  .caso .r { text-align: right; }
+  .caso .r strong { display: block; font-size: 34px; font-weight: 650; letter-spacing: -0.03em; line-height: 1; }
+  .caso .r span { font-size: 13.5px; color: var(--cinza-2); line-height: 1.35; display: block; margin-top: 6px; }
+  .verde { color: var(--verde); } .verm { color: var(--verm); }
+
+  .escritos { list-style: none; padding: 0; margin: 20px 0 0; }
+  .escritos li { display: grid; grid-template-columns: 116px 1fr; gap: 16px; padding: 10px 0; }
+  .escritos time { color: var(--cinza-2); font-size: 15.5px; font-variant-numeric: tabular-nums; padding-top: 2px; }
+  .escritos .tipo { color: var(--cinza-2); font-size: 15px; }
+
+  .agora { margin-top: 20px; background: var(--suave); border-radius: 8px; padding: 22px 24px; }
+  .agora p.quando { font-size: 14.5px; color: var(--cinza-2); }
+  .agora ul { margin: 10px 0 0; padding-left: 20px; }
+  .agora li { padding: 4px 0; }
+  .pend { background: #fff4cc; color: #7a5b00; padding: 0 5px; font-size: 16px; }
+
+  .citacao { margin: 64px 0 0; padding: 0; font-size: 26px; line-height: 1.35; font-weight: 500; letter-spacing: -0.015em; }
+  .citacao + p { margin-top: 10px; color: var(--cinza); font-size: 16px; }
+
+  footer { margin-top: 72px; padding: 26px 0 56px; border-top: 1px solid var(--linha); font-size: 16px; color: var(--cinza); }
+  footer .links { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 14px; }
+  .xp { margin-top: 18px; font-size: 15px; color: var(--cinza-2); }
+
+  @media (max-width: 600px) {
+    body { font-size: 17.5px; }
+    nav a:not(.cv) { display: none; }
+    .intro { grid-template-columns: 1fr; gap: 18px; padding-top: 44px; }
+    .avatar { width: 92px; height: 92px; }
+    h1 { font-size: 29px; }
+    .caso { grid-template-columns: 1fr; gap: 10px; }
+    .caso .r { text-align: left; display: flex; gap: 12px; align-items: baseline; }
+    .escritos li { grid-template-columns: 1fr; gap: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="col">
+  <header>
+    <a class="nome" href="#">Helder Sousa</a>
+    <nav aria-label="Principal"><a href="#casos">Casos</a><a href="#escritos">Escritos</a><a href="#agora">Agora</a><a class="cv" href="#">CV</a><a href="#">en</a></nav>
+  </header>
+
+  <section class="intro">
+    <img class="avatar" src="../../src/assets/foto-helder.jpg" alt="Helder Sousa">
+    <div>
+      <h1>Oi, eu sou o Helder. Testo IA e uso IA para testar.</h1>
+      <p>Sou QA Engineer em Manaus, com quase 5 anos em qualidade. Construí um <a href="#casos">agente que escreve os cenários de teste da sprint</a> e estou construindo um <a href="#casos">harness que decide se um modelo de visão pode ir para produção</a>. Aqui escrevo o que aprendo, com números e código, para você aplicar no seu time.</p>
+      <p class="status"><b>Aberto a conversas</b> sobre vagas de QA Engineer Sênior e AI QA, remotas ou híbridas. <a href="#">CV em português</a> · <a href="#">in English</a></p>
+    </div>
+  </section>
+
+  <h2>Comece aqui</h2>
+  <p class="sub">Se você é QA e quer levar IA para o seu time, eu seguiria esta ordem.</p>
+  <ol class="caminho">
+    <li><a href="#">Como tirei a escrita de casos de teste de 3 dias para 1</a><span>Três versões, e o problema que cada uma deixou para a próxima. 6 min.</span></li>
+    <li><a href="#">Prompt para gerar cenários a partir de uma história</a><span>Copie e use hoje: Gherkin com casos de borda e dúvidas marcadas em vez de inventadas.</span></li>
+    <li><a href="#">Seu primeiro golden dataset para testar um chatbot</a><span>30 perguntas com resposta de referência para pegar regressões. 8 min.</span></li>
+  </ol>
+
+  <h2 id="casos">Casos</h2>
+  <p class="sub">Projetos públicos, com o problema, o que medi e o repositório.</p>
+  <article class="caso">
+    <div>
+      <h3><a href="#">Agente que escreve os cenários de teste da sprint</a></h3>
+      <p>Só com a história, o modelo chuta as regras do produto. Com a wiki do produto num banco vetorial, ele acerta e cita a fonte.</p>
+      <p class="meta">IA no QA · publicado · repositório e vídeo</p>
+    </div>
+    <div class="r"><strong class="verde">1 dia</strong><span>antes 3–4 dias; fatos esperados de 37% para 88–96%</span></div>
+  </article>
+  <article class="caso">
+    <div>
+      <h3><a href="#">Um VLM pode aprovar fotos de cardápio sozinho?</a></h3>
+      <p>200 fotos rotuladas, 5 regras e um gate de produção. O modelo foi reprovado pelo próprio teste, e esse é o achado.</p>
+      <p class="meta">Testar IA · em construção</p>
+    </div>
+    <div class="r"><strong class="verm">90%</strong><span>contra um gate de 94%: rejeitado</span></div>
+  </article>
+
+  <p class="citacao">“A IA rascunha, o QA decide.”</p>
+  <p>O que levo de cada caso para qualquer time.</p>
+
+  <h2 id="escritos">Escritos</h2>
+  <ul class="escritos">
+    <li><time datetime="2026-11-28">28 nov 2026</time><span><a href="#">Como tirei a escrita de casos de teste de 3 dias para 1</a> <span class="tipo">artigo</span></span></li>
+    <li><time datetime="2026-11-20">20 nov 2026</time><span><a href="#">Prompt para gerar cenários a partir de uma história</a> <span class="tipo">prompt</span></span></li>
+    <li><time datetime="2026-11-15">15 nov 2026</time><span><a href="#">LLM as judge em 1 minuto</a> <span class="tipo">reel</span></span></li>
+    <li><time datetime="2026-11-10">10 nov 2026</time><span><a href="#">Seu primeiro golden dataset para testar um chatbot</a> <span class="tipo">guia</span></span></li>
+  </ul>
+
+  <h2 id="agora">Agora</h2>
+  <p class="sub">Minha rotina de estudos rumo a uma vaga de QA Sênior com IA.</p>
+  <div class="agora">
+    <p class="quando">Atualizado em 29 de novembro de 2026</p>
+    <ul>
+      <li>Construindo o harness do validador de fotos com VLM.</li>
+      <li><span class="pend">PENDENTE: cursos e leituras</span></li>
+      <li><span class="pend">PENDENTE: horas e dias da semana</span></li>
+    </ul>
+  </div>
+
+  <footer>
+    <div class="links"><a href="#">LinkedIn</a><a href="#">GitHub</a><a href="#">Instagram</a><a href="#">RSS</a><a href="#">CV</a></div>
+    <p>Antes do QA fui desenvolvedor Android. A experiência completa está no <a href="#">CV</a>.</p>
+    <p class="xp">Este site passa por testes Playwright e axe antes de cada deploy.</p>
+  </footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup C · Gate</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Fragment+Mono&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fundo: #f3f4f1; --branco: #ffffff; --tinta: #14161a; --cinza: #5a5f66; --cinza-2: #8b9097; --linha: #d9dbd6;
+    --cobalto: #2440c8; --cobalto-claro: #e3e8fb; --verm: #c2362b;
+    --sans: 'Schibsted Grotesk', system-ui, sans-serif; --mono: 'Fragment Mono', ui-monospace, monospace;
+    --largura: 1200px; --margem: clamp(20px, 4vw, 40px);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 17px/1.55 var(--sans); }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--cobalto); outline-offset: 3px; }
+  h1, h2, h3, p { margin: 0; }
+  .c { width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; }
+
+  header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+  .nome { font-weight: 800; letter-spacing: -0.02em; text-decoration: none; font-size: 18px; }
+  nav { display: flex; gap: 28px; align-items: center; font-size: 15px; font-weight: 500; }
+  nav a { text-decoration: none; }
+  .cv { background: var(--cobalto); color: #fff; padding: 8px 18px; }
+  .idioma { font: 13px var(--mono); color: var(--cinza-2); }
+
+  /* hero: título enorme e compacto; a régua logo abaixo é o elemento-assinatura */
+  .hero { padding: 72px 0 40px; display: grid; grid-template-columns: 7fr 4fr; gap: 48px; align-items: end; }
+  h1 { font-size: clamp(52px, 8.6vw, 128px); font-weight: 800; line-height: .9; letter-spacing: -0.055em; }
+  .lado p { font-size: 18px; color: var(--cinza); }
+  .lado .acoes { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+  .botao { padding: 12px 20px; font-weight: 600; font-size: 15px; text-decoration: none; border: 2px solid var(--tinta); }
+  .cheio { background: var(--tinta); color: #fff; }
+
+  .regua { overflow: hidden; margin: 40px 0 0; padding: 0 0 28px; border-top: 2px solid var(--tinta); position: relative; }
+  .escala { position: relative; height: 2px; background: var(--tinta); margin-right: 28px; }
+  .marca { position: absolute; top: -6px; width: 1px; height: 14px; background: var(--tinta); }
+  .marca span { position: absolute; top: 18px; left: -10px; font: 12px var(--mono); color: var(--cinza-2); }
+  .ponto { position: absolute; bottom: 4px; transform: translateX(-50%); text-align: center; white-space: nowrap; }
+  .ponto b { display: block; font-size: 15px; font-weight: 700; }
+  .ponto i { font-style: normal; font: 12px var(--mono); color: var(--cinza); }
+  .ponto::after { content: ''; display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--cobalto); margin: 6px auto -10px; }
+  .ponto.f::after { background: var(--verm); }
+  .gate { position: absolute; top: -30px; bottom: -18px; width: 2px; background: var(--verm); }
+  .gate span { position: absolute; top: -20px; right: 6px; font: 12px var(--mono); color: var(--verm); white-space: nowrap; }
+  .linha-regua { display: grid; grid-template-columns: 260px 1fr; gap: 32px; align-items: center; padding: 52px 0 30px; }
+  .rot { font-size: 15px; font-weight: 600; }
+  .trecho { position: absolute; top: -1px; height: 4px; background: var(--cobalto); }
+  .ponto.cinza::after { background: var(--cinza-2); }
+  .ponto.cinza b { color: var(--cinza); }
+  .regua-legenda { margin-top: 20px; font: 13px var(--mono); color: var(--cinza-2); }
+
+  .secao { padding: 80px 0; }
+  .titulo { display: grid; grid-template-columns: 4fr 8fr; gap: 48px; margin-bottom: 36px; align-items: baseline; }
+  h2 { font-size: 44px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; }
+  .titulo p { color: var(--cinza); max-width: 52ch; }
+
+  .projetos { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--tinta); border: 2px solid var(--tinta); }
+  .proj { background: var(--branco); padding: 32px; display: flex; flex-direction: column; }
+  .topo { display: flex; justify-content: space-between; font: 13px var(--mono); }
+  .frente { background: var(--cobalto-claro); color: var(--cobalto); padding: 2px 8px; }
+  .obra { color: var(--cinza-2); }
+  .proj h3 { margin-top: 24px; font-size: 28px; font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; }
+  .proj p { margin-top: 12px; color: var(--cinza); }
+  .num { margin-top: 32px; display: grid; grid-template-columns: auto 1fr; gap: 20px; align-items: end; }
+  .num strong { font-size: 84px; font-weight: 800; letter-spacing: -0.06em; line-height: .85; color: var(--cobalto); }
+  .num strong.f { color: var(--verm); }
+  .num span { font-size: 14px; color: var(--cinza); padding-bottom: 6px; max-width: 26ch; }
+  .ler { margin-top: auto; padding-top: 28px; font-weight: 600; }
+
+  .conteudo { border-top: 2px solid var(--tinta); }
+  .item { display: grid; grid-template-columns: 4fr 6fr 2fr; gap: 48px; padding: 22px 0; border-bottom: 1px solid var(--linha); align-items: baseline; }
+  .item .tipo { font: 13px var(--mono); color: var(--cobalto); }
+  .item .t { font-size: 20px; font-weight: 500; letter-spacing: -0.01em; }
+  .item .r { color: var(--cinza); font-size: 15px; margin-top: 4px; }
+  .item .f { font: 13px var(--mono); color: var(--cinza-2); text-align: right; }
+
+  .estudos { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid var(--tinta); }
+  .est { padding: 24px 24px 0 0; }
+  .est + .est { padding-left: 24px; border-left: 1px solid var(--linha); }
+  .est h3 { font-size: 18px; font-weight: 700; }
+  .est p { margin-top: 8px; color: var(--cinza); font-size: 15px; }
+  .pend { color: var(--verm); font: 13px var(--mono); }
+
+  .fim { background: var(--tinta); color: #fff; padding: 72px 0 40px; margin-top: 40px; }
+  .fim .grade { display: grid; grid-template-columns: 7fr 5fr; gap: 48px; }
+  .fim h2 { font-size: clamp(34px, 4.6vw, 56px); }
+  .fim .links { display: flex; gap: 24px; flex-wrap: wrap; margin-top: 32px; font-weight: 500; }
+  .xp { list-style: none; padding: 0; margin: 0; font-size: 15px; }
+  .xp li { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 10px 0; border-top: 1px solid #353a42; }
+  .xp .d { font: 12px var(--mono); color: #9aa0a8; padding-top: 3px; }
+  .rod { margin-top: 56px; font: 12px var(--mono); color: #9aa0a8; }
+
+  @media (max-width: 860px) {
+    nav a:not(.cv) { display: none; }
+    .hero, .titulo, .projetos, .fim .grade { grid-template-columns: 1fr; }
+    .hero { gap: 24px; padding-top: 40px; }
+    .item { grid-template-columns: 1fr; gap: 4px; }
+    .item .f { text-align: left; }
+    .estudos { grid-template-columns: 1fr; }
+    .est + .est { padding-left: 0; border-left: 0; }
+    .ponto b { font-size: 13px; }
+    .linha-regua { grid-template-columns: 1fr; gap: 56px; padding-top: 32px; }
+  }
+</style>
+</head>
+<body>
+<div class="c">
+  <header>
+    <a class="nome" href="#">Helder Sousa</a>
+    <nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#conteudo">Conteúdo</a><a href="#estudos">Estudos</a><a href="#sobre">Sobre</a><a class="cv" href="#">CV</a><span class="idioma">pt / en</span></nav>
+  </header>
+
+  <section class="hero">
+    <h1>Testo IA e uso IA para testar.</h1>
+    <div class="lado">
+      <p>QA Engineer em Manaus, quase 5 anos em qualidade. Construo agentes que escrevem testes e harnesses que decidem se um modelo pode ir para produção.</p>
+      <div class="acoes"><a class="botao cheio" href="#projetos">Ver os projetos</a><a class="botao" href="#">Baixar CV</a></div>
+    </div>
+  </section>
+
+  <div class="regua" aria-label="Métricas dos dois projetos, cada uma na sua escala de 0 a 100 por cento">
+    <div class="linha-regua">
+      <span class="rot">Agente · fatos esperados nos cenários</span>
+      <div class="escala">
+        <div class="marca" style="left:0"><span>0</span></div><div class="marca" style="left:50%"><span>50</span></div><div class="marca" style="left:100%"><span>100%</span></div>
+        <div class="trecho" style="left:37%;width:55%"></div>
+        <div class="ponto cinza" style="left:37%"><b>37%</b><i>antes</i></div>
+        <div class="ponto" style="left:92%"><b>88–96%</b><i>com RAG</i></div>
+      </div>
+    </div>
+    <div class="linha-regua">
+      <span class="rot">VLM · acurácia por imagem</span>
+      <div class="escala">
+        <div class="marca" style="left:0"><span>0</span></div><div class="marca" style="left:50%"><span>50</span></div><div class="marca" style="left:100%"><span>100%</span></div>
+        <div class="gate" style="left:94%"><span>gate 94%</span></div>
+        <div class="ponto f" style="left:90%"><b>90%</b><i>rejeitado</i></div>
+      </div>
+    </div>
+    <p class="regua-legenda">Tudo o que publico aqui tem um número e um limite. Quando o número não passa, eu conto também.</p>
+  </div>
+</div>
+
+<section class="secao" id="projetos">
+  <div class="c">
+    <div class="titulo"><h2>Projetos</h2><p>Casos públicos com problema, medida e repositório. Nada da empresa atual.</p></div>
+    <div class="projetos">
+      <article class="proj">
+        <div class="topo"><span class="frente">IA no QA</span><span>publicado</span></div>
+        <h3>Agente que escreve os cenários de teste da sprint</h3>
+        <p>Lê as histórias, consulta a wiki do produto num banco vetorial e propõe cenários para o time revisar.</p>
+        <div class="num"><strong>1 dia</strong><span>para os cenários da sprint; antes eram 3 a 4, com metade da cobertura</span></div>
+        <a class="ler" href="#">Ler o caso</a>
+      </article>
+      <article class="proj">
+        <div class="topo"><span class="frente">Testar IA</span><span class="obra">em construção</span></div>
+        <h3>Um VLM pode aprovar fotos de cardápio sozinho?</h3>
+        <p>200 fotos rotuladas, 5 regras e um gate de produção. O modelo ficou abaixo do gate, e esse é o achado.</p>
+        <div class="num"><strong class="f">90%</strong><span>acurácia por imagem contra um gate de 94%: versão rejeitada</span></div>
+        <a class="ler" href="#">Acompanhar o caso</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="conteudo" style="padding-top:0">
+  <div class="c">
+    <div class="titulo"><h2>Conteúdo</h2><p>O que aprendi construindo, escrito para você aplicar no seu time.</p></div>
+    <div class="conteudo">
+      <div class="item"><span class="tipo">artigo</span><div><div class="t">Como tirei a escrita de casos de teste de 3 dias para 1</div><div class="r">Três versões e o problema que cada uma deixou para a próxima.</div></div><span class="f">IA no QA</span></div>
+      <div class="item"><span class="tipo">guia</span><div><div class="t">Seu primeiro golden dataset para testar um chatbot</div><div class="r">30 perguntas com resposta de referência para pegar regressões.</div></div><span class="f">Testar IA</span></div>
+      <div class="item"><span class="tipo">prompt</span><div><div class="t">Prompt para gerar cenários a partir de uma história</div><div class="r">Gherkin com casos de borda e dúvidas marcadas.</div></div><span class="f">IA no QA</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="estudos" style="padding-top:0">
+  <div class="c">
+    <div class="titulo"><h2>Estudos</h2><p>Minha rotina rumo a uma vaga de QA Sênior com IA. Atualizo quando muda.</p></div>
+    <div class="estudos">
+      <div class="est"><h3>Estudando agora</h3><p class="pend">PENDENTE: cursos e leituras</p></div>
+      <div class="est"><h3>Rotina da semana</h3><p class="pend">PENDENTE: horas e dias</p></div>
+      <div class="est"><h3>Lab em andamento</h3><p>Validador de fotos com VLM.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="fim" id="sobre">
+  <div class="c">
+    <div class="grade">
+      <div>
+        <h2>Aberto a conversas sobre vagas de QA Engineer Sênior e AI QA.</h2>
+        <div class="links"><a href="#">LinkedIn</a><a href="#">GitHub</a><a href="#">Instagram</a><a href="#">CV PT</a><a href="#">CV EN</a></div>
+      </div>
+      <ul class="xp">
+        <li><span class="d">06/2024 – atual</span><span>QA Engineer III · SIDIA</span></li>
+        <li><span class="d">01/2022 – 06/2024</span><span>QA Engineer II · SIDIA</span></li>
+        <li><span class="d">09/2020 – 08/2021</span><span>Desenvolvedor Android · CroSoften</span></li>
+        <li><span class="d">2018 – 2020</span><span>Estágios · TCE-AM, Polícia Civil-AM</span></li>
+      </ul>
+    </div>
+    <p class="rod">Remoto ou híbrido. Este site passa por Playwright e axe antes de cada deploy.</p>
+  </div>
+</section>
+</body>
+</html>

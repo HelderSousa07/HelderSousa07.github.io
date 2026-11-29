@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup A · Evolução do atual</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --papel: #fafaf7; --tinta: #161a17; --floresta: #2b5a44; --musgo: #e3ebe4; --musgo-2: #eef2ec;
+    --cinza-2: #4b514b; --cinza-3: #696d67; --linha: #e4e6e0; --ambar: #85651c; --ambar-fundo: #f1eee4;
+    --falha: #9a3b2a; --falha-fundo: #f6e9e4;
+    --texto: 'Hanken Grotesk', system-ui, sans-serif; --mono: 'IBM Plex Mono', ui-monospace, monospace;
+    --largura: 1120px; --margem: clamp(20px, 5vw, 40px);
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 17px/1.6 var(--texto); }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid var(--floresta); outline-offset: 3px; }
+  h1, h2, h3, p { margin: 0; }
+  .c { width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; }
+  .mono { font-family: var(--mono); }
+
+  header { display: flex; align-items: center; justify-content: space-between; padding: 22px 0; }
+  .nome { font-weight: 500; text-decoration: none; }
+  nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+  nav a { text-decoration: none; color: var(--cinza-2); }
+  nav a:hover { color: var(--tinta); }
+  .cv { border: 1px solid var(--tinta); color: var(--tinta) !important; border-radius: 999px; padding: 6px 16px; }
+  .cv:hover { background: var(--tinta); color: var(--papel) !important; }
+  .idioma { font-size: 13px; color: var(--cinza-3); }
+
+  /* hero: a frase grande é o elemento forte; o resto fica quieto */
+  .hero { border-top: 1px solid var(--linha); padding: 96px 0 72px; display: grid; grid-template-columns: 1fr 220px; gap: 56px; align-items: end; }
+  h1 { font-weight: 300; font-size: clamp(46px, 7.4vw, 96px); line-height: 0.98; letter-spacing: -0.05em; }
+  h1 .seg { color: var(--floresta); }
+  .frase { margin-top: 36px; font-size: 19px; color: var(--cinza-2); max-width: 52ch; }
+  .acoes { display: flex; gap: 12px; margin-top: 36px; flex-wrap: wrap; }
+  .botao { padding: 12px 22px; border-radius: 999px; border: 1px solid var(--tinta); text-decoration: none; font-weight: 500; font-size: 15px; }
+  .cheio { background: var(--tinta); color: var(--papel); }
+  .foto { width: 220px; aspect-ratio: 4/5; border-radius: 10px; background: linear-gradient(160deg, #dfe6dc, #c9d4c7); position: relative; overflow: hidden; }
+  .foto::after { content: 'foto'; position: absolute; inset: auto 0 12px; text-align: center; font: 12px var(--mono); color: var(--cinza-3); }
+
+  /* as duas frentes lado a lado: o recrutador vê as duas pontas de uma vez */
+  .frentes { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--tinta); border-bottom: 1px solid var(--linha); }
+  .frente { padding: 40px 40px 44px 0; }
+  .frente + .frente { padding: 40px 0 44px 40px; border-left: 1px solid var(--linha); }
+  .rotulo { display: flex; justify-content: space-between; align-items: baseline; font-size: 15px; color: var(--cinza-2); }
+  .rotulo b { color: var(--tinta); font-weight: 600; font-size: 17px; }
+  .status { font: 12px var(--mono); padding: 3px 9px; border-radius: 999px; }
+  .pub { background: var(--musgo); color: var(--floresta); }
+  .obra { background: var(--ambar-fundo); color: var(--ambar); }
+  .frente h3 { margin-top: 28px; font-size: 26px; font-weight: 400; letter-spacing: -0.02em; line-height: 1.2; max-width: 22ch; }
+  .frente p { margin-top: 12px; color: var(--cinza-2); max-width: 46ch; }
+
+  .antesdepois { margin-top: 32px; display: flex; align-items: baseline; gap: 18px; }
+  .antesdepois .antes { font-size: 34px; font-weight: 300; color: var(--cinza-3); text-decoration: line-through; text-decoration-thickness: 1px; }
+  .antesdepois .depois { font-size: 64px; font-weight: 300; letter-spacing: -0.04em; color: var(--floresta); line-height: 1; }
+  .legenda { font-size: 14px; color: var(--cinza-3); margin-top: 6px; }
+  .metricas2 { display: flex; gap: 32px; margin-top: 22px; font-size: 14px; color: var(--cinza-2); }
+  .metricas2 strong { display: block; font-size: 20px; font-weight: 500; color: var(--tinta); }
+
+  .gate { margin-top: 32px; }
+  .barra { position: relative; height: 14px; background: var(--musgo-2); border-radius: 3px; }
+  .barra .valor { position: absolute; inset: 0 auto 0 0; width: 90%; background: var(--falha); border-radius: 3px 0 0 3px; opacity: .85; }
+  .barra .linha { position: absolute; top: -8px; bottom: -8px; left: 94%; width: 2px; background: var(--tinta); }
+  .gate-num { display: flex; justify-content: space-between; margin-top: 14px; font-size: 14px; color: var(--cinza-2); }
+  .gate-num .r { font-size: 64px; font-weight: 300; letter-spacing: -0.04em; color: var(--falha); line-height: 1; }
+  .veredito { margin-top: 18px; display: inline-block; font: 13px var(--mono); background: var(--falha-fundo); color: var(--falha); padding: 4px 10px; border-radius: 4px; }
+  .ler { display: inline-block; margin-top: 26px; font-weight: 500; font-size: 15px; }
+
+  section.s { padding: 72px 0; border-bottom: 1px solid var(--linha); display: grid; grid-template-columns: 280px 1fr; gap: 40px; }
+  h2 { font-size: 28px; font-weight: 400; letter-spacing: -0.02em; }
+  .sub { margin-top: 10px; font-size: 15px; color: var(--cinza-3); max-width: 26ch; }
+
+  .lista { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--linha); }
+  .lista li { display: grid; grid-template-columns: 84px 1fr auto; gap: 20px; padding: 18px 0; border-bottom: 1px solid var(--linha); align-items: baseline; }
+  .tipo { font: 13px var(--mono); color: var(--floresta); }
+  .lista .t { font-size: 18px; }
+  .lista .r { font-size: 15px; color: var(--cinza-2); margin-top: 2px; }
+  .tag { font-size: 13px; color: var(--cinza-3); white-space: nowrap; }
+
+  .estudos { display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-top: 1px solid var(--linha); }
+  .estudos > div { padding: 22px 24px 4px 0; }
+  .estudos > div + div { padding-left: 24px; border-left: 1px solid var(--linha); }
+  .estudos h3 { font-size: 15px; font-weight: 500; color: var(--cinza-3); }
+  .estudos ul { margin: 12px 0 0; padding: 0; list-style: none; }
+  .estudos li { padding: 6px 0; }
+  .estudos li span { color: var(--cinza-3); font-size: 14px; }
+  .pend { color: var(--ambar); font: 13px var(--mono); }
+
+  .xp { list-style: none; margin: 0; padding: 0; }
+  .xp li { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--linha); }
+  .xp .d { font: 13px var(--mono); color: var(--cinza-3); padding-top: 3px; }
+  .xp .cargo { font-weight: 500; }
+  .xp .emp { color: var(--cinza-2); }
+
+  .aberto { font-size: 22px; font-weight: 300; letter-spacing: -0.01em; max-width: 36ch; }
+  .links { display: flex; gap: 28px; margin-top: 24px; font-size: 16px; flex-wrap: wrap; }
+  footer { padding: 32px 0 48px; font-size: 14px; color: var(--cinza-3); }
+
+  @media (max-width: 820px) {
+    nav a:not(.cv) { display: none; }
+    .hero { grid-template-columns: 1fr; padding-top: 56px; gap: 32px; }
+    .foto { width: 160px; order: -1; }
+    .frentes { grid-template-columns: 1fr; }
+    .frente, .frente + .frente { padding: 36px 0; border-left: 0; }
+    .frente + .frente { border-top: 1px solid var(--linha); }
+    section.s { grid-template-columns: 1fr; gap: 24px; padding: 56px 0; }
+    .lista li { grid-template-columns: 64px 1fr; }
+    .lista .tag { display: none; }
+    .estudos { grid-template-columns: 1fr; }
+    .estudos > div + div { padding-left: 0; border-left: 0; }
+    .xp li { grid-template-columns: 1fr; gap: 4px; }
+  }
+</style>
+</head>
+<body>
+<div class="c">
+  <header>
+    <a class="nome" href="#">Helder Sousa</a>
+    <nav aria-label="Principal">
+      <a href="#projetos">Projetos</a><a href="#conteudo">Conteúdo</a><a href="#estudos">Estudos</a><a href="#sobre">Sobre</a>
+      <a class="cv" href="#">CV</a><span class="idioma">pt / <a href="#">en</a></span>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Testo IA<br><span class="seg">e uso IA para testar.</span></h1>
+      <p class="frase">QA Engineer em Manaus, quase 5 anos em qualidade. Construo agentes que escrevem testes e harnesses que dizem se um modelo pode ir para produção. Aqui estão os casos, o método e o que estou estudando.</p>
+      <div class="acoes"><a class="botao cheio" href="#projetos">Ver os projetos</a><a class="botao" href="#">Baixar CV</a></div>
+    </div>
+    <div class="foto" role="img" aria-label="Foto de Helder Sousa"></div>
+  </section>
+
+  <div class="frentes" id="projetos">
+    <article class="frente">
+      <div class="rotulo"><b>IA no QA</b><span class="status pub">publicado</span></div>
+      <h3>Agente que escreve os cenários de teste da sprint</h3>
+      <p>Lê as histórias, consulta a wiki do produto num banco vetorial e propõe cenários para o time revisar.</p>
+      <div class="antesdepois"><span class="antes">3–4 dias</span><span class="depois">1 dia</span></div>
+      <p class="legenda">para escrever os cenários da sprint, com quase o dobro de cobertura</p>
+      <div class="metricas2"><span><strong>88–96%</strong>fatos esperados (antes 37%)</span><span><strong>95–100%</strong>fontes citadas</span></div>
+      <a class="ler" href="#">Ler o caso</a>
+    </article>
+    <article class="frente">
+      <div class="rotulo"><b>Testar IA</b><span class="status obra">em construção</span></div>
+      <h3>Um VLM pode aprovar fotos de cardápio sozinho?</h3>
+      <p>Harness com 200 fotos rotuladas, 5 regras e um gate de produção. O modelo foi reprovado pelo próprio teste, e esse é o achado.</p>
+      <div class="gate" aria-label="Acurácia 90 por cento, gate 94 por cento">
+        <div class="barra"><div class="valor"></div><div class="linha"></div></div>
+        <div class="gate-num"><span><span class="r">90%</span></span><span>gate 94%</span></div>
+      </div>
+      <span class="veredito">✕ versão rejeitada · qwen2.5vl:7b · prompt v6</span>
+      <br><a class="ler" href="#">Acompanhar o caso</a>
+    </article>
+  </div>
+
+  <section class="s" id="conteudo">
+    <div><h2>Conteúdo</h2><p class="sub">O que aprendi construindo, escrito para você usar amanhã.</p></div>
+    <ul class="lista">
+      <li><span class="tipo">artigo</span><div><div class="t">Como tirei a escrita de casos de teste de 3 dias para 1, em três versões</div><div class="r">O que cada versão resolveu e o que deixou para a próxima.</div></div><span class="tag">IA no QA · 6 min</span></li>
+      <li><span class="tipo">guia</span><div><div class="t">Seu primeiro golden dataset para testar um chatbot</div><div class="r">30 perguntas com resposta de referência para pegar regressões.</div></div><span class="tag">Testar IA · 8 min</span></li>
+      <li><span class="tipo">prompt</span><div><div class="t">Prompt para gerar cenários de teste a partir de uma história</div><div class="r">Cole a história; recebe Gherkin com casos de borda e dúvidas marcadas.</div></div><span class="tag">IA no QA · copiar</span></li>
+    </ul>
+  </section>
+
+  <section class="s" id="estudos">
+    <div><h2>Estudos</h2><p class="sub">Minha rotina rumo a uma vaga de QA Sênior com IA, atualizada quando muda.</p></div>
+    <div>
+      <div class="estudos">
+        <div><h3>Estudando agora</h3><ul><li class="pend">PENDENTE: cursos e leituras</li><li>Testes de visão com VLMs <span>lab menuqa</span></li></ul></div>
+        <div><h3>Rotina da semana</h3><ul><li class="pend">PENDENTE: horas e dias</li><li>Um lab prático por mês <span>vira Projeto</span></li><li>Uma lição por lab <span>vira Conteúdo</span></li></ul></div>
+      </div>
+      <a class="ler" href="#">Ver a página de estudos</a>
+    </div>
+  </section>
+
+  <section class="s" id="sobre">
+    <div><h2>Experiência</h2><p class="sub">Antes do QA fui desenvolvedor Android.</p></div>
+    <ul class="xp">
+      <li><span class="d">06/2024 – atual</span><div><span class="cargo">QA Engineer III</span> <span class="emp">· SIDIA</span></div></li>
+      <li><span class="d">01/2022 – 06/2024</span><div><span class="cargo">QA Engineer II</span> <span class="emp">· SIDIA</span></div></li>
+      <li><span class="d">09/2020 – 08/2021</span><div><span class="cargo">Desenvolvedor Android</span> <span class="emp">· CroSoften</span></div></li>
+      <li><span class="d">2018 – 2020</span><div><span class="cargo">Estágios em TI e desenvolvimento</span> <span class="emp">· TCE-AM, Polícia Civil-AM</span></div></li>
+    </ul>
+  </section>
+
+  <section class="s" id="contato">
+    <div><h2>Contato</h2></div>
+    <div>
+      <p class="aberto">Aberto a conversas sobre vagas de QA Engineer Sênior e AI QA, remotas ou híbridas.</p>
+      <div class="links"><a href="#">LinkedIn</a><a href="#">GitHub</a><a href="#">Instagram</a><a href="#">CV em português</a><a href="#">CV in English</a></div>
+    </div>
+  </section>
+  <footer>Este site roda testes Playwright e axe antes de cada deploy.</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup E · README</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fundo: #fdfdfc; --tinta: #1d2024; --cinza: #62676e; --cinza-2: #9298a0; --linha: #e6e7e3; --marca: #f1f2ee;
+    --verde: #1f7a4d; --verde-fundo: #e5f3ea; --amarelo: #8a6a00; --amarelo-fundo: #fbf3d6; --verm: #b4321f; --verm-fundo: #fbe7e3;
+    --mono: 'Martian Mono', ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fundo); color: var(--tinta); font: 300 15px/1.75 var(--mono); }
+  a { color: inherit; text-underline-offset: 4px; }
+  :focus-visible { outline: 2px solid var(--verde); outline-offset: 3px; }
+  h1, h2, h3, p { margin: 0; }
+  /* uma coluna só, como um README; a largura é a de um bom texto em mono */
+  .doc { max-width: 760px; margin: 0 auto; padding: 0 24px 64px; }
+
+  header { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--linha); font-size: 13px; }
+  .caminho { color: var(--cinza); }
+  .caminho b { color: var(--tinta); font-weight: 600; }
+  nav { display: flex; gap: 18px; }
+  nav a { text-decoration: none; color: var(--cinza); }
+  nav a.cv { color: var(--tinta); font-weight: 600; text-decoration: underline; }
+
+  .hero { padding: 64px 0 40px; }
+  h1 { font-size: clamp(30px, 5.4vw, 46px); font-weight: 600; letter-spacing: -0.04em; line-height: 1.1; }
+  .selos { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; font-size: 12px; }
+  .selo { display: inline-flex; border-radius: 4px; overflow: hidden; }
+  .selo span { padding: 2px 8px; }
+  .selo span:first-child { background: #50565e; color: #fff; }
+  .selo .v { background: var(--verde); color: #fff; }
+  .selo .a { background: #b8860b; color: #fff; }
+  .hero p.desc { margin-top: 28px; font-size: 16px; color: var(--cinza); }
+  .hero p.desc strong { color: var(--tinta); font-weight: 600; }
+
+  h2 { margin-top: 56px; padding-bottom: 10px; border-bottom: 1px solid var(--linha); font-size: 20px; font-weight: 600; letter-spacing: -0.02em; }
+  h2::before { content: '## '; color: var(--cinza-2); font-weight: 300; }
+
+  .tabela { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 13px; }
+  .tabela th { text-align: left; font-weight: 600; padding: 8px 10px; background: var(--marca); border: 1px solid var(--linha); }
+  .tabela td { padding: 12px 10px; border: 1px solid var(--linha); vertical-align: top; }
+  .tabela td a { font-weight: 600; }
+  .res { white-space: nowrap; }
+  .ok { color: var(--verde); } .nok { color: var(--verm); }
+
+  .bloco { margin-top: 20px; background: var(--marca); border: 1px solid var(--linha); border-radius: 6px; padding: 18px 20px; font-size: 13px; line-height: 1.9; overflow-x: auto; }
+  .bloco .c { color: var(--cinza-2); }
+  .bloco .p { color: var(--verde); } .bloco .f { color: var(--verm); }
+
+  ul.itens { list-style: none; padding: 0; margin: 20px 0 0; }
+  ul.itens li { padding: 14px 0; border-bottom: 1px dashed var(--linha); }
+  ul.itens li::before { content: '- '; color: var(--cinza-2); }
+  ul.itens a { font-weight: 600; }
+  ul.itens .m { display: block; padding-left: 2ch; color: var(--cinza); font-size: 13px; }
+
+  .checks { list-style: none; padding: 0; margin: 20px 0 0; }
+  .checks li { padding: 4px 0; }
+  .x { color: var(--verde); font-weight: 600; }
+  .o { color: var(--cinza-2); }
+  .pend { background: var(--amarelo-fundo); color: var(--amarelo); padding: 0 6px; }
+
+  .contato { margin-top: 20px; padding: 16px 20px; border-left: 3px solid var(--verde); background: var(--verde-fundo); }
+  .links { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 18px; font-weight: 600; }
+  footer { margin-top: 64px; padding-top: 18px; border-top: 1px solid var(--linha); font-size: 12px; color: var(--cinza-2); }
+
+  @media (max-width: 640px) {
+    nav a:not(.cv) { display: none; }
+    .tabela .col-stack { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+  <header>
+    <span class="caminho">heldersousa / <b>README.md</b></span>
+    <nav aria-label="Principal"><a href="#projetos">projetos</a><a href="#conteudo">conteúdo</a><a href="#estudos">estudos</a><a class="cv" href="#">cv.pdf</a><a href="#">en</a></nav>
+  </header>
+
+  <section class="hero">
+    <h1>Helder Sousa<br>Testo IA e uso IA para testar.</h1>
+    <div class="selos" aria-label="Resumo">
+      <span class="selo"><span>QA Engineer</span><span class="v">quase 5 anos</span></span>
+      <span class="selo"><span>foco</span><span class="v">AI QA</span></span>
+      <span class="selo"><span>stack</span><span class="v">Python · pytest · Playwright</span></span>
+      <span class="selo"><span>vaga</span><span class="a">Sênior · remoto/híbrido</span></span>
+    </div>
+    <p class="desc">QA Engineer em Manaus. <strong>Construo agentes que escrevem testes</strong> e <strong>harnesses que decidem se um modelo pode ir para produção</strong>. Este site é o meu README: casos com número, o que aprendi e o que estou estudando.</p>
+  </section>
+
+  <h2 id="projetos">Projetos</h2>
+  <table class="tabela">
+    <thead><tr><th>Projeto</th><th>Frente</th><th>Resultado</th><th class="col-stack">Status</th></tr></thead>
+    <tbody>
+      <tr><td><a href="#">Agente que escreve os cenários de teste da sprint</a></td><td>IA no QA</td><td class="res ok">3–4d → 1d</td><td class="col-stack">publicado</td></tr>
+      <tr><td><a href="#">Um VLM pode aprovar fotos de cardápio sozinho?</a></td><td>Testar IA</td><td class="res nok">90% &lt; gate 94%</td><td class="col-stack">em construção</td></tr>
+    </tbody>
+  </table>
+  <div class="bloco" style="white-space:pre" aria-label="Saída do harness do projeto VLM"><span class="c"># o caso VLM, do jeito que o harness responde</span>
+$ menuqa run --set test --prompt v6
+<span class="p">real_photo      acc    100%</span>
+<span class="p">no_text         recall 100%</span>
+<span class="p">matches_name    recall 100%</span>
+no_hands        recall  80%
+<span class="f">whole_centered  recall  25%</span>
+<span class="f">gate: 90.0% &lt; 94.0% → versão rejeitada (exit 1)</span></div>
+
+  <h2 id="conteudo">Conteúdo</h2>
+  <ul class="itens">
+    <li><a href="#">Como tirei a escrita de casos de teste de 3 dias para 1</a><span class="m">artigo · IA no QA · 6 min · três versões e o que cada uma deixou para a próxima</span></li>
+    <li><a href="#">Seu primeiro golden dataset para testar um chatbot</a><span class="m">guia · Testar IA · 8 min · 30 perguntas para pegar regressões</span></li>
+    <li><a href="#">Prompt para gerar cenários a partir de uma história</a><span class="m">prompt · IA no QA · copiar e usar</span></li>
+  </ul>
+
+  <h2 id="estudos">Estudos</h2>
+  <p style="margin-top:20px;color:var(--cinza)">Minha rotina rumo a uma vaga de QA Sênior com IA. Atualizo quando muda.</p>
+  <ul class="checks">
+    <li><span class="x">[x]</span> agente de casos de teste publicado</li>
+    <li><span class="o">[ ]</span> caso VLM publicado com repositório</li>
+    <li><span class="o">[ ]</span> <span class="pend">PENDENTE: cursos e leituras</span></li>
+    <li><span class="o">[ ]</span> <span class="pend">PENDENTE: rotina da semana</span></li>
+  </ul>
+
+  <h2 id="sobre">Experiência</h2>
+  <div class="bloco" style="white-space:pre">2024–hoje  QA Engineer III        SIDIA
+2022–2024  QA Engineer II         SIDIA
+2020–2021  Desenvolvedor Android  CroSoften
+2018–2020  Estágios               TCE-AM, Polícia Civil-AM</div>
+
+  <h2>Contato</h2>
+  <p class="contato">Aberto a conversas sobre vagas de QA Engineer Sênior e AI QA, remotas ou híbridas.</p>
+  <div class="links"><a href="#">LinkedIn</a><a href="#">GitHub</a><a href="#">Instagram</a><a href="#">CV PT</a><a href="#">CV EN</a></div>
+
+  <footer>Este site passa por Playwright e axe antes de cada deploy.</footer>
+</div>
+</body>
+</html>
