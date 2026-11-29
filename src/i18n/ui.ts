@@ -1,5 +1,5 @@
 export type Lang = 'pt' | 'en';
-export type Pagina = 'home' | 'projetos' | 'conteudo';
+export type Pagina = 'home' | 'projetos' | 'conteudo' | 'estudos';
 
 export const ui = {
   pt: {
@@ -29,8 +29,8 @@ export function t(lang: Lang, chave: Chave): string {
 }
 
 const caminhos: Record<Lang, Record<Pagina, string>> = {
-  pt: { home: '/', projetos: '/projetos/', conteudo: '/conteudo/' },
-  en: { home: '/en/', projetos: '/en/projects/', conteudo: '/en/content/' },
+  pt: { home: '/', projetos: '/projetos/', conteudo: '/conteudo/', estudos: '/estudos/' },
+  en: { home: '/en/', projetos: '/en/projects/', conteudo: '/en/content/', estudos: '/en/studies/' },
 };
 
 export function rota(lang: Lang, pagina: Pagina, slug?: string): string {

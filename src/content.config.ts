@@ -56,4 +56,10 @@ const experiencia = defineCollection({
   }),
 });
 
-export const collections = { projetos, conteudo, experiencia };
+// Página viva de Estudos: um arquivo por língua (pt.md, en.md).
+const estudos = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/estudos' }),
+  schema: z.object({ titulo: z.string(), resumo: z.string(), atualizado: z.coerce.date(), agora: z.array(z.string()) }),
+});
+
+export const collections = { projetos, conteudo, experiencia, estudos };

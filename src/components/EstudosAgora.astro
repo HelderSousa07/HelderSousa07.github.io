@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import type { Lang } from '../i18n/ui';
+
+interface Props { lang: Lang; estudos: CollectionEntry<'estudos'> }
+const { lang, estudos } = Astro.props;
+const { atualizado, agora } = estudos.data;
+const data = atualizado.toLocaleDateString(lang === 'pt' ? 'pt-BR' : 'en', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+const pendente = (item: string) => /^(PENDENTE|PENDING)\b/.test(item);
+---
+<div class="agora">
+  <p class="quando mono">{lang === 'pt' ? 'atualizado em' : 'updated'} <time datetime={atualizado.toISOString().slice(0, 10)}>{data}</time></p>
+  <ul>
+    {agora.map((item) => <li>{pendente(item) ? <span class="pend mono">{item}</span> : item}</li>)}
+  </ul>
+</div>
+
+<style>
+  .agora { background: var(--folha); border: 1px solid var(--linha); border-radius: var(--raio); padding: 24px 28px; }
+  .quando { margin: 0; font-size: 13px; color: var(--cinza-2); }
+  ul { margin: 12px 0 0; padding-left: 20px; }
+  li { padding: 4px 0; }
+  .pend { font-size: 14px; color: var(--cinza); background: var(--fundo); padding: 1px 6px; border-radius: 4px; }
+</style>
