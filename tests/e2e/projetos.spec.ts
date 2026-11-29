@@ -35,7 +35,7 @@ test('página de projeto EN segue a ordem fixa e troca de idioma no mesmo projet
   await expect(page).toHaveURL(/\/projetos\/agente-casos-de-teste\/$/);
 });
 
-test('/en/projects lista os três projetos em inglês', async ({ page }) => {
+test('/en/projects lista os projetos em inglês', async ({ page }) => {
   await page.goto('/en/projects/');
   await expect(page.getByRole('heading', { level: 1, name: 'Projects' })).toBeVisible();
   await expect(page.getByText('✓ published')).toBeVisible();

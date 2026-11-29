@@ -73,3 +73,11 @@ for (const rota of ROTAS) {
     expect(axe.violations.map((v) => `${v.id}: ${v.nodes.length}`)).toEqual([]);
   });
 }
+
+test('cabeçalho fica numa linha só no desktop, em toda página', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  for (const rota of ['/', '/projetos/', '/conteudo/', '/estudos/', '/en/']) {
+    await page.goto(rota);
+    expect((await page.getByRole('banner').boundingBox())!.height, rota).toBeLessThan(110);
+  }
+});

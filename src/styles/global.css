@@ -40,3 +40,11 @@ p { max-width: 68ch; }
   .secao { padding-block: 72px; }
   .cab { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
 }
+
+/* Páginas internas: título e texto longo */
+.titulo-pagina { font-weight: 650; font-size: clamp(36px, 4.5vw, 56px); line-height: 1.05; letter-spacing: -0.035em; }
+.prosa { max-width: 68ch; }
+.prosa h2 { font-weight: 650; font-size: clamp(24px, 2.4vw, 30px); line-height: 1.15; letter-spacing: -0.025em; margin-top: 48px; }
+.prosa h3 { font-weight: 600; font-size: 20px; margin-top: 32px; }
+.prosa p, .prosa li { color: var(--cinza); }
+.prosa strong { color: var(--tinta); font-weight: 600; }

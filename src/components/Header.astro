@@ -19,7 +19,7 @@ const links = [
   <div class="container linha-topo">
     <a class="marca" href={home}><span aria-hidden="true">HS</span><span class="sr-only">Helder Sousa</span></a>
     <nav aria-label={t(lang, 'nav.principal')}>
-      {links.map(([nome, url]) => <a class="secao" href={url}>{nome}</a>)}
+      {links.map(([nome, url]) => <a class="ir" href={url}>{nome}</a>)}
       <a class="cv" href={lang === 'pt' ? contato.cvPt : contato.cvEn} download hreflang={lang === 'pt' ? 'pt-BR' : 'en'}>{t(lang, 'nav.cv')}</a>
       <TemaBotao lang={lang} />
       <span class="idioma mono" role="group" aria-label={t(lang, 'nav.idioma')}>
@@ -39,10 +39,10 @@ const links = [
   .marca { font-weight: 700; font-size: 21px; letter-spacing: -0.04em; text-decoration: none; }
   nav { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px 22px; font-size: 15px; font-weight: 500; }
   nav a { text-decoration: none; }
-  .secao:hover { text-decoration: underline; }
+  .ir:hover { text-decoration: underline; }
   .cv { background: var(--cv-fundo); color: var(--cv-tx); padding: 7px 16px; border-radius: 999px; font-weight: 600; }
   .idioma { font-size: 13px; display: inline-flex; gap: 6px; }
   .idioma a[aria-current] { text-decoration: underline; text-underline-offset: 4px; }
   .sobre-hero :global(:focus-visible) { outline-color: #fff; }
-  @media (max-width: 900px) { .secao { display: none; } }
+  @media (max-width: 900px) { .ir { display: none; } }
 </style>
