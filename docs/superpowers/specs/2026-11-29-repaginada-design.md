@@ -37,6 +37,8 @@ Menu: A prova, Casos, Comece aqui, Estudos, Baixar CV (PDF no idioma da página)
 - PT padrão; carreira em EN; artigos em PT, traduzindo só os principais. Reels/Instagram continuam.
 - Empresa atual só na Experiência.
 
-## Em aberto
-- Versão EN do novo layout.
-- Comportamento do nome do hero entre 760px e 1100px.
+## Decidido na implementação
+- EN espelha o PT com os mesmos componentes; textos só em PT aparecem com `lang="pt-BR"` e aviso.
+- Nome do hero: acima de 900px, layout desktop (nome em cima, foto à direita). De 601px a 900px, nome numa linha só (14.5vw) e foto logo abaixo. Até 600px, o nome quebra em duas linhas, na ordem apresentação → nome → foto.
+- Seção "Agora" do mockup virou "Estudos", com link para a rotina completa.
+- Home mostra só conteúdo publicado; rascunhos aparecem em "Comece aqui" como "em breve", sem link.
