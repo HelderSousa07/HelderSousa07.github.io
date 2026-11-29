@@ -8,7 +8,7 @@ test('home: dois casos com Frente, status e resultado colorido', async ({ page }
   await expect(casos.nth(0).locator('.r strong')).toHaveText('1 dia');
   await expect(casos.nth(0).locator('.r strong')).toHaveClass(/passou/);
   await expect(casos.nth(1)).toContainText('Testar IA');
-  await expect(casos.nth(1)).toContainText('em construção');
+  await expect(casos.nth(1)).toContainText('publicado');
   await expect(casos.nth(1).locator('.r strong')).toHaveText('90%');
   await expect(casos.nth(1).locator('.r strong')).toHaveClass(/reprovou/);
   await expect(casos.nth(1)).toHaveAttribute('href', '/projetos/menuqa-validador-de-fotos/');
@@ -38,6 +38,6 @@ test('página de projeto EN segue a ordem fixa e troca de idioma no mesmo projet
 test('/en/projects lista os projetos em inglês', async ({ page }) => {
   await page.goto('/en/projects/');
   await expect(page.getByRole('heading', { level: 1, name: 'Projects' })).toBeVisible();
-  await expect(page.getByText('✓ published')).toBeVisible();
-  await expect(page.getByText('◷ in progress')).toHaveCount(3);
+  await expect(page.getByText('✓ published')).toHaveCount(2);
+  await expect(page.getByText('◷ in progress')).toHaveCount(2);
 });

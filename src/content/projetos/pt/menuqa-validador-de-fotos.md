@@ -1,7 +1,7 @@
 ---
 titulo: Um VLM pode aprovar fotos de cardápio sozinho?
 resumo: Um harness que mede, com 200 fotos rotuladas e 5 regras, se um validador de fotos de cardápio baseado em um modelo de visão e linguagem pode ir para produção. O gate é 94% de acurácia.
-status: em-construcao
+status: publicado
 frente: testar-ia
 resultado:
   valor: "90%"

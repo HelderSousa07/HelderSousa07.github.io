@@ -1,7 +1,7 @@
 ---
 titulo: Can a VLM approve menu photos on its own?
 resumo: A harness that measures, with 200 labeled photos and 5 rules, whether a menu photo validator built on a vision-language model can go to production. The gate is 94% accuracy.
-status: em-construcao
+status: publicado
 frente: testar-ia
 resultado:
   valor: "90%"
