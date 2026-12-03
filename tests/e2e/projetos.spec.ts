@@ -1,9 +1,9 @@
 import { test, expect } from '@playwright/test';
 
-test('home: dois casos com Frente, status e resultado colorido', async ({ page }) => {
+test('home: três projetos com Frente, status e resultados publicados', async ({ page }) => {
   await page.goto('/');
   const casos = page.locator('#casos .caso');
-  await expect(casos).toHaveCount(2);
+  await expect(casos).toHaveCount(3);
   await expect(casos.nth(0)).toContainText('IA no QA');
   await expect(casos.nth(0).locator('.r strong')).toHaveText('1 dia');
   await expect(casos.nth(0).locator('.r strong')).toHaveClass(/passou/);
@@ -12,6 +12,9 @@ test('home: dois casos com Frente, status e resultado colorido', async ({ page }
   await expect(casos.nth(1).locator('.r strong')).toHaveText('90%');
   await expect(casos.nth(1).locator('.r strong')).toHaveClass(/reprovou/);
   await expect(casos.nth(1)).toHaveAttribute('href', '/projetos/menuqa-validador-de-fotos/');
+  await expect(casos.nth(2).locator('.frente')).toHaveText('Testar IA');
+  await expect(casos.nth(2).locator('.tag')).toHaveText('◷ em construção');
+  await expect(casos.nth(2)).toHaveAttribute('href', '/projetos/avaliacao-de-chatbot/');
   await page.goto('/en/');
   await expect(page.locator('#cases .caso').nth(1)).toContainText('Testing AI');
 });
